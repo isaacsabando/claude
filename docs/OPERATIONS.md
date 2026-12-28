@@ -23,11 +23,13 @@
    Si el repositorio es privado, activar **Authentication** con un usuario de GitHub y un *personal access token* (no la contraseña).
 3. **Environment variables** (mínimo): `POSTGRES_PASSWORD`, `FR_DASHBOARD_PASSWORD`, `FR_BIND_ADDRESS=0.0.0.0`
    y, si el puerto 8501 está ocupado, `FR_DASHBOARD_PORT`. Opcionales: las de `.env.example` (SMTP, Slack, IA...).
-4. **Deploy the stack**. Portainer construye la imagen desde el `Dockerfile` (primera vez: varios minutos).
+4. **Deploy the stack**. Portainer descarga la imagen `ghcr.io/isaacsabando/claude:latest`, que publica el workflow
+   `.github/workflows/docker-publish.yml` en cada push a `main` (el servidor no construye nada; la imagen debe ser pública
+   en GitHub → Packages, o añadir el registro ghcr.io con un token en Portainer → Registries).
 5. Panel: `http://<servidor>:<FR_DASHBOARD_PORT>`. La API queda publicada sólo en `127.0.0.1` del servidor.
    Para exponerlo en Internet, ponerlo detrás del proxy inverso con HTTPS; nunca sin `FR_DASHBOARD_PASSWORD`.
 6. Primer rastreo inmediato: Containers → `funding-radar-worker-1` → **Console** (`/bin/sh`) → `funding-radar crawl`.
-7. Actualizar: Stack → **Pull and redeploy** (o activar *GitOps updates*).
+7. Actualizar: Stack → **Pull and redeploy** marcando *Re-pull image* (o activar *GitOps updates*).
 
 En Portainer no se monta `./config` (eso lo hace `docker-compose.override.yml` sólo en local): los pesos y tramos de
 puntuación se cambian en la pestaña **Configuración** del panel (se guardan en BD); el perfil de empresa, editando

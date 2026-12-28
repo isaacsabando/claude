@@ -4,6 +4,9 @@
 # En Portainer: Stacks > Add stack > Repository (este repositorio, docker-compose.yml) y definir las
 #               variables en "Environment variables" (ver docs/OPERATIONS.md). No hace falta fichero .env.
 #
+# Los servicios usan la imagen que GitHub Actions publica en ghcr.io (el servidor no construye nada).
+# En local, docker-compose.override.yml añade "build: ." para construirla desde el código.
+#
 # Todas las variables se leen del entorno (o del .env en local). Las vacías se ignoran.
 
 x-app-env: &app-env
@@ -51,7 +54,7 @@ services:
     restart: unless-stopped
 
   api:
-    build: .
+    image: ${FR_IMAGE:-ghcr.io/isaacsabando/claude:latest}
     command: ["api"]
     environment: *app-env
     volumes:
@@ -71,7 +74,7 @@ services:
     restart: unless-stopped
 
   worker:
-    build: .
+    image: ${FR_IMAGE:-ghcr.io/isaacsabando/claude:latest}
     command: ["worker"]
     environment: *app-env
     volumes:
@@ -82,7 +85,7 @@ services:
     restart: unless-stopped
 
   dashboard:
-    build: .
+    image: ${FR_IMAGE:-ghcr.io/isaacsabando/claude:latest}
     command: ["dashboard"]
     environment:
       <<: *app-env
