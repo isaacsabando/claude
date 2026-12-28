@@ -1,12 +1,12 @@
 # Perfil de la empresa usado por Eligibility Checker y Opportunity Scorer.
 # REVISAR Y COMPLETAR: los valores marcados con "SUPUESTO" son hipótesis iniciales.
 company:
-  name: "Mi Empresa Tecnológica S.L."
+  name: "Advance Technology and Innovation Systems Cantabria S.L. Nombre comercial: Artisca"
   legal_form: "SL"
   country: "ES"
-  # SUPUESTO: Galicia, deducido de que las fuentes iniciales incluyen IGAPE, GAIN y DOG. Cambiar si no aplica.
+  # SUPUESTO: Cantabria.
   region_nuts2: "ES11"
-  region_name: "Galicia"
+  region_name: "Cantabria"
   employees: 15
   annual_turnover_eur: null        # completar (afecta a la definición de pyme)
   balance_sheet_eur: null
