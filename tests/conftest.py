@@ -52,7 +52,10 @@ def session():
 def company():
     from funding_radar.config_loader import load_yaml
 
-    return load_yaml("company", ROOT / "config")
+    cfg = load_yaml("company", ROOT / "config")
+    # Las pruebas usan una región fija (Galicia) para no depender del perfil real configurado.
+    cfg["company"] = {**cfg["company"], "region_nuts2": "ES11", "region_name": "Galicia"}
+    return cfg
 
 
 @pytest.fixture
