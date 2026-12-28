@@ -5,7 +5,7 @@ company:
   legal_form: "SL"
   country: "ES"
   # SUPUESTO: Cantabria.
-  region_nuts2: "ES11"
+  region_nuts2: "ES13"   # Cantabria
   region_name: "Cantabria"
   employees: 15
   annual_turnover_eur: null        # completar (afecta a la definición de pyme)
