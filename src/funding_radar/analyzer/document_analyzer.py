@@ -39,6 +39,10 @@ from funding_radar.schemas import (
 )
 
 log = logging.getLogger(__name__)
+# Límites de lectura de documentos (memoria acotada). Lo relevante de unas bases (importes, plazos,
+# beneficiarios) está en las primeras páginas; los anexos largos se omiten y se avisa.
+MAX_PDF_PAGES = 150
+MAX_TEXT_CHARS = 600_000
 
 
 @dataclass
@@ -58,15 +62,24 @@ def extract_text(content: bytes, content_type: str | None = None, filename: str 
     if content.startswith(b"%PDF") or "pdf" in ct or name.endswith(".pdf"):
         import pdfplumber
 
-        texts, offsets, total = [], [], 0
+        # Memoria: pdfplumber conserva en caché los objetos de cada página leída (~6 MB/página). Se libera cada
+        # página nada más extraer su texto (page.close) y se limita el número de páginas y de caracteres.
+        texts, offsets, total, truncated = [], [], 0, False
         with pdfplumber.open(io.BytesIO(content)) as pdf:
-            for page in pdf.pages:
+            n = len(pdf.pages)
+            for i, page in enumerate(pdf.pages):
+                if i >= MAX_PDF_PAGES or total >= MAX_TEXT_CHARS:
+                    truncated = True
+                    page.close()
+                    break
                 offsets.append(total)
-                t = (page.extract_text() or "") + "\n"
+                try:
+                    t = (page.extract_text() or "") + "\n"
+                finally:
+                    page.close()
                 texts.append(t)
                 total += len(t)
-            n = len(pdf.pages)
-        return DocText(url="", text="".join(texts), page_offsets=offsets, pages=n)
+        return DocText(url="", text="".join(texts), page_offsets=offsets, pages=n, truncated=truncated)
     if content[:2] == b"PK" and (name.endswith(".docx") or "word" in ct or not name):
         try:
             with zipfile.ZipFile(io.BytesIO(content)) as z:

@@ -143,32 +143,37 @@ class DedupEngine:
         key = title_key(rec.title)
         if not key:
             return None
-        cands = self.s.execute(select(Call).where(Call.id != call.id, Call.duplicate_of_id.is_(None))).scalars().all()
-        best: tuple[int, Call] | None = None
-        for c in cands:
+        # Memoria: sólo se leen las columnas ligeras necesarias (no el JSON completo de cada convocatoria),
+        # por lotes y sin cargar objetos ORM. El candidato elegido se carga al final.
+        cols = (Call.id, Call.title, Call.fingerprint, Call.organism, Call.deadline, Call.lead_only, Call.programme)
+        stmt = (select(*cols).where(Call.id != call.id, Call.duplicate_of_id.is_(None))
+                .execution_options(yield_per=500))
+        best: tuple[int, int] | None = None
+        call_org = normalize(call.organism) if call.organism else None
+        for c in self.s.execute(stmt):
             same_fp = c.fingerprint == call.fingerprint
             sim = fuzz.token_set_ratio(key, title_key(c.title))
             if rec.lead_only and not c.lead_only:
-                acr = normalize(str((c.record or {}).get("programme", {}).get("value") or ""))
+                acr = normalize(str(c.programme or ""))
                 first_word = acr.split(" ")[0] if acr else ""
                 if len(first_word) >= 4 and normalize(rec.title).startswith(first_word):
                     sim = max(sim, 90)
                 ok = sim >= self.lead_th
             else:
-                same_org = bool(c.organism and call.organism and normalize(c.organism) == normalize(call.organism))
+                same_org = bool(c.organism and call_org and normalize(c.organism) == call_org)
                 same_deadline = bool(c.deadline and call.deadline and c.deadline == call.deadline)
                 ok = same_fp or (sim >= self.th and (same_org or same_deadline))
             if ok and (best is None or sim > best[0]):
-                best = (sim, c)
+                best = (sim, c.id)
         if best is None:
             return None
-        other = best[1]
+        other = self.s.get(Call, best[1])
         # El registro oficial / más antiguo es el canónico
         if (call.lead_only and not other.lead_only) or (call.lead_only == other.lead_only and other.id < call.id):
             call.duplicate_of_id = other.id
         else:
             other.duplicate_of_id = call.id
-        return best[1].id
+        return other.id
 
 
 def days_until(d: date | None, today: date | None = None) -> int | None:

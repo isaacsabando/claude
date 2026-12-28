@@ -110,3 +110,22 @@ def test_docx_extraction():
     d = extract_text(buf.getvalue(), None, "bases.docx")
     assert "20.000 euros" in d.text
 
+
+
+def test_pdf_extraction_memory_is_bounded(monkeypatch):
+    """Cada página se libera tras leerla: el pico no crece con el número de páginas (antes ~6 MB/página)."""
+    import tracemalloc
+
+    from funding_radar.analyzer import document_analyzer as da
+
+    pdf = load("eibt_convocatoria.pdf")
+    tracemalloc.start()
+    d = extract_text(pdf, "application/pdf")
+    _, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    assert d.pages == 28 and not d.truncated
+    assert peak < 60 * 1024 * 1024, f"pico {peak / 1e6:.0f} MB"
+    # Documentos muy largos: se analizan sólo las primeras páginas y se marca como truncado
+    monkeypatch.setattr(da, "MAX_PDF_PAGES", 5)
+    short = extract_text(pdf, "application/pdf")
+    assert short.truncated and short.pages == 28 and len(short.page_offsets) == 5

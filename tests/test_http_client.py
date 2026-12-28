@@ -56,3 +56,16 @@ def test_robots_txt_respected(settings):
     assert c.fetch("https://b.example/public").text == "ok"
     with pytest.raises(RobotsDisallowed):
         c.fetch("https://b.example/private/x")
+
+
+@respx.mock
+def test_oversized_download_is_cut(settings):
+    """Memoria acotada: una descarga mayor que FR_HTTP_MAX_BYTES se corta (por cabecera o al leer)."""
+    s = settings.model_copy(update={"http_max_bytes": 1000})
+    respx.get("https://a.example/big").mock(return_value=httpx.Response(200, content=b"x" * 5000))
+    respx.get("https://a.example/ok").mock(return_value=httpx.Response(200, content=b"y" * 500))
+    c = PoliteClient(s)
+    with pytest.raises(FetchError, match="demasiado grande"):
+        c.fetch("https://a.example/big")
+    assert c.fetch("https://a.example/ok").content == b"y" * 500
+    assert len(respx.calls) == 2  # el exceso de tamaño no se reintenta

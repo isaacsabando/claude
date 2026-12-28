@@ -26,6 +26,7 @@ from funding_radar.scoring.scorer import compute_status, score_call
 log = logging.getLogger(__name__)
 MAX_DOC_BYTES = 25 * 1024 * 1024
 FAILURES_BEFORE_ERROR = 5
+RESCORE_BATCH = 200
 
 
 def sync_sources_from_yaml(session: Session, config_dir=None) -> int:
@@ -172,11 +173,15 @@ class Pipeline:
         """Recalcula estado/elegibilidad/puntuación (cambios de fecha, de configuración o de feedback)."""
         self.company = load_config("company", self.s)
         self.scoring = load_config("scoring", self.s)
+        # Memoria: por lotes de RESCORE_BATCH, confirmando y liberando los objetos de cada lote.
+        ids = list(self.s.execute(select(Call.id).order_by(Call.id)).scalars())
         n = 0
-        for call in self.s.execute(select(Call)).scalars():
-            self.evaluate(call)
-            n += 1
-        self.s.commit()
+        for i in range(0, len(ids), RESCORE_BATCH):
+            for call in self.s.execute(select(Call).where(Call.id.in_(ids[i:i + RESCORE_BATCH]))).scalars():
+                self.evaluate(call)
+                n += 1
+            self.s.commit()
+            self.s.expunge_all()
         return n
 
     # --------------------------------------------------------------------------- documentos
@@ -210,6 +215,8 @@ class Pipeline:
                     raw_doc = RawDocument(source_id=src.id, url=url, http_status=res.status, content_type=res.content_type,
                                           sha256=sha, size_bytes=len(res.content), storage_path=str(path))
                     self.s.add(raw_doc)
+                if dt.truncated:
+                    warnings.append(f"Documento largo: sólo se han analizado las primeras páginas ({url})")
                 raw_doc.text_extracted, raw_doc.pages = dt.text, dt.pages
                 self.s.flush()
                 offsets = dt.page_offsets

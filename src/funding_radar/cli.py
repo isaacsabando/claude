@@ -32,18 +32,36 @@ def cmd_crawl(a: argparse.Namespace) -> None:
     from funding_radar.notify.engine import dispatch_pending
     from funding_radar.settings import get_settings
 
+    if not a.source:
+        # Memoria: cada fuente se rastrea en un proceso hijo propio, uno detrás de otro. Al terminar cada fuente
+        # el proceso acaba y el sistema recupera toda su memoria (Python no la devuelve dentro de un mismo proceso).
+        with session_scope() as s:
+            keys = [src.key for src in Pipeline(s).due_sources(force=a.force)]
+        for key in keys:
+            run_isolated(["crawl", "--source", key, "--no-notify"] + (["--limit", str(a.limit)] if a.limit else []))
+        if not a.no_notify:
+            with session_scope() as s:
+                print(f"Notificaciones enviadas: {dispatch_pending(s)}")
+        return
     with session_scope() as s:
         p = Pipeline(s, analyzer=DocumentAnalyzer(get_provider(), get_settings().llm_max_input_chars))
-        if a.source:
-            src = s.execute(select(Source).where(Source.key == a.source)).scalar_one()
-            runs = [p.run_source(src, limit=a.limit)]
-        else:
-            runs = p.run_due(force=a.force)
-        for r in runs:
-            print(json.dumps({"source_id": r.source_id, "status": r.status, "seen": r.items_seen, "new": r.items_new,
-                              "updated": r.items_updated, "errors": len(r.errors)}))
+        src = s.execute(select(Source).where(Source.key == a.source)).scalar_one()
+        r = p.run_source(src, limit=a.limit)
+        print(json.dumps({"source": src.key, "status": r.status, "seen": r.items_seen, "new": r.items_new,
+                          "updated": r.items_updated, "errors": len(r.errors)}), flush=True)
         if not a.no_notify:
             print(f"Notificaciones enviadas: {dispatch_pending(s)}")
+
+
+def run_isolated(args: list[str], timeout_s: int | None = None) -> int:
+    """Ejecuta `funding-radar <args>` en un proceso hijo y espera a que termine (sin límite de tiempo por defecto)."""
+    import subprocess
+
+    log = logging.getLogger("funding_radar.cli")
+    log.info("Inicio (proceso aislado): %s", " ".join(args))
+    rc = subprocess.run([sys.executable, "-m", "funding_radar.cli", *args], timeout=timeout_s).returncode
+    log.info("Fin (código %s): %s", rc, " ".join(args))
+    return rc
 
 
 def cmd_rescore(_: argparse.Namespace) -> None:

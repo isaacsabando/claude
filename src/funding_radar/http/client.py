@@ -168,6 +168,8 @@ class PoliteClient:
         try:
             resp = self._request_with_retry(method, url, host, params=params, files=files, data=data,
                                             headers=cond_headers)
+        except FetchError:
+            raise
         except RetryError as e:  # agotados los reintentos
             last = e.last_attempt.exception()
             status = getattr(last, "status", None)
@@ -195,7 +197,7 @@ class PoliteClient:
                retry=retry_if_exception(lambda e: isinstance(e, (_Retryable, httpx.TransportError))), reraise=False)
         def _do() -> httpx.Response:
             self.limiter.wait(host)
-            resp = self._client.request(method, url, **kw)
+            resp = self._send_capped(method, url, **kw)
             if resp.status_code == 429 or resp.status_code >= 500:
                 ra = resp.headers.get("retry-after")
                 retry_after = float(ra) if ra and ra.isdigit() else None
@@ -206,6 +208,25 @@ class PoliteClient:
             return resp
 
         return _do()
+
+    def _send_capped(self, method: str, url: str, **kw: Any) -> httpx.Response:
+        """Descarga en streaming y corta si la respuesta supera FR_HTTP_MAX_BYTES (memoria acotada)."""
+        limit = self.s.http_max_bytes
+        req = self._client.build_request(method, url, **kw)
+        resp = self._client.send(req, stream=True)
+        try:
+            declared = resp.headers.get("content-length")
+            if declared and declared.isdigit() and int(declared) > limit:
+                raise FetchError(url, f"Respuesta demasiado grande ({int(declared) // 1_000_000} MB)", resp.status_code)
+            body = bytearray()
+            for chunk in resp.iter_bytes():
+                body.extend(chunk)
+                if len(body) > limit:
+                    raise FetchError(url, f"Respuesta demasiado grande (> {limit // 1_000_000} MB)", resp.status_code)
+        finally:
+            resp.close()
+        resp._content = bytes(body)  # respuesta ya leída: .content/.json() funcionan como siempre
+        return resp
 
     def close(self) -> None:
         self._client.close()

@@ -35,11 +35,17 @@ x-app-env: &app-env
   FR_DIGEST_CRON: ${FR_DIGEST_CRON:-0 8 * * mon}
   FR_DEADLINE_ALERT_CRON: ${FR_DEADLINE_ALERT_CRON:-30 7 * * *}
   FR_API_TOKEN: ${FR_API_TOKEN:-}
+  FR_HTTP_MAX_BYTES: ${FR_HTTP_MAX_BYTES:-31457280}
   TZ: ${FR_SCHEDULER_TIMEZONE:-Europe/Madrid}
+  MALLOC_ARENA_MAX: "2"   # menos fragmentación de memoria en procesos Python de larga duración
 
 services:
   db:
     image: postgres:16-alpine
+    # Configuración de PostgreSQL para poca memoria (base de datos pequeña, pocas conexiones).
+    command: ["postgres", "-c", "shared_buffers=128MB", "-c", "work_mem=8MB", "-c", "maintenance_work_mem=64MB",
+              "-c", "effective_cache_size=512MB", "-c", "max_connections=30"]
+    mem_limit: ${FR_DB_MEM_LIMIT:-768m}
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-funding}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
@@ -56,6 +62,7 @@ services:
   api:
     image: ${FR_IMAGE:-ghcr.io/isaacsabando/claude:latest}
     command: ["api"]
+    mem_limit: ${FR_API_MEM_LIMIT:-512m}
     environment: *app-env
     volumes:
       - radardata:/data
@@ -76,6 +83,8 @@ services:
   worker:
     image: ${FR_IMAGE:-ghcr.io/isaacsabando/claude:latest}
     command: ["worker"]
+    # Límite de memoria: si un rastreo lo superase, Docker reinicia sólo este contenedor y el servidor sigue en pie.
+    mem_limit: ${FR_WORKER_MEM_LIMIT:-1536m}
     environment: *app-env
     volumes:
       - radardata:/data
@@ -87,6 +96,7 @@ services:
   dashboard:
     image: ${FR_IMAGE:-ghcr.io/isaacsabando/claude:latest}
     command: ["dashboard"]
+    mem_limit: ${FR_DASHBOARD_MEM_LIMIT:-768m}
     environment:
       <<: *app-env
       FR_DASHBOARD_PASSWORD: ${FR_DASHBOARD_PASSWORD:-}

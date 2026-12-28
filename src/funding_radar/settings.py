@@ -24,6 +24,7 @@ class Settings(BaseSettings):
     contact_url: str = ""
     http_timeout_s: float = 30.0
     http_max_retries: int = 4
+    http_max_bytes: int = 30 * 1024 * 1024  # tamaño máximo de una descarga (memoria acotada)
     default_min_interval_s: float = 1.5  # intervalo mínimo entre peticiones al mismo host
     cache_ttl_s: int = 6 * 3600
     respect_robots_txt: bool = True

@@ -35,6 +35,22 @@ En Portainer no se monta `./config` (eso lo hace `docker-compose.override.yml` s
 puntuación se cambian en la pestaña **Configuración** del panel (se guardan en BD); el perfil de empresa, editando
 `config/company_profile.yaml` en el repositorio y redesplegando (o con `PATCH /config/company` en la API).
 
+## Memoria
+
+El rastreo está diseñado para funcionar con poca RAM, aunque tarde más:
+
+- **Un proceso por tarea y por fuente.** El contenedor `worker` sólo planifica; cada tarea (`crawl`, `rescore`...)
+  y, dentro del rastreo, cada fuente se ejecuta en un proceso hijo que termina al acabar. Así toda la memoria
+  usada vuelve al sistema y no se acumula de un día para otro. Las fuentes se procesan una detrás de otra.
+- **PDF página a página.** Cada página se libera tras extraer su texto (antes ~6 MB por página quedaban en
+  memoria). Se leen como máximo 150 páginas o 600.000 caracteres por documento; si se corta, queda un aviso.
+- **Descargas acotadas** a `FR_HTTP_MAX_BYTES` (30 MB por defecto), en streaming.
+- **Deduplicación y recálculo sin cargar toda la base de datos**: la búsqueda de duplicados lee sólo columnas
+  ligeras por lotes y el recálculo diario procesa lotes de 200.
+- **Límites por contenedor** (`FR_*_MEM_LIMIT`): por defecto ~3,5 GB en total (worker 1,5 GB, API 512 MB,
+  panel 768 MB, PostgreSQL 768 MB con configuración para poca memoria). Si un contenedor supera su límite,
+  Docker reinicia sólo ese contenedor y el resto del servidor no se ve afectado.
+
 ## Monitorización
 - `GET /runs`: últimas ejecuciones por fuente con errores.
 - `GET /sources`: `consecutive_failures`, `last_error`, `last_success_at`.
