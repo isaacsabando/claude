@@ -13,7 +13,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_prefix="FR_", env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(env_prefix="FR_", env_file=".env", extra="ignore", env_ignore_empty=True)
 
     database_url: str = "postgresql+psycopg://funding:funding@localhost:5432/funding_radar"
     config_dir: Path = Path("config")

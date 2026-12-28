@@ -1,12 +1,45 @@
 # Funding Radar – despliegue completo: PostgreSQL + API + planificador + dashboard.
-#   cp .env.example .env   (completar credenciales)
-#   docker compose up -d --build
+#
+# En local:     cp .env.example .env   (completar)   y   docker compose up -d --build
+# En Portainer: Stacks > Add stack > Repository (este repositorio, docker-compose.yml) y definir las
+#               variables en "Environment variables" (ver docs/OPERATIONS.md). No hace falta fichero .env.
+#
+# Todas las variables se leen del entorno (o del .env en local). Las vacías se ignoran.
+
+x-app-env: &app-env
+  FR_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-funding}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-funding_radar}
+  FR_API_BASE_URL: http://api:8000
+  FR_CONTACT_URL: ${FR_CONTACT_URL:-}
+  FR_RESPECT_ROBOTS_TXT: ${FR_RESPECT_ROBOTS_TXT:-true}
+  FR_CACHE_TTL_S: ${FR_CACHE_TTL_S:-21600}
+  FR_LLM_PROVIDER: ${FR_LLM_PROVIDER:-none}
+  FR_LLM_MODEL: ${FR_LLM_MODEL:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  FR_OPENAI_API_KEY: ${FR_OPENAI_API_KEY:-}
+  FR_OPENAI_BASE_URL: ${FR_OPENAI_BASE_URL:-}
+  FR_SEARCH_PROVIDER: ${FR_SEARCH_PROVIDER:-none}
+  FR_BRAVE_API_KEY: ${FR_BRAVE_API_KEY:-}
+  FR_SERPAPI_API_KEY: ${FR_SERPAPI_API_KEY:-}
+  FR_SMTP_HOST: ${FR_SMTP_HOST:-}
+  FR_SMTP_PORT: ${FR_SMTP_PORT:-587}
+  FR_SMTP_USER: ${FR_SMTP_USER:-}
+  FR_SMTP_PASSWORD: ${FR_SMTP_PASSWORD:-}
+  FR_SMTP_FROM: ${FR_SMTP_FROM:-}
+  FR_NOTIFY_EMAILS: ${FR_NOTIFY_EMAILS:-}
+  FR_SLACK_WEBHOOK_URL: ${FR_SLACK_WEBHOOK_URL:-}
+  FR_SCHEDULER_TIMEZONE: ${FR_SCHEDULER_TIMEZONE:-Europe/Madrid}
+  FR_CRAWL_CRON: ${FR_CRAWL_CRON:-0 6,14 * * *}
+  FR_DIGEST_CRON: ${FR_DIGEST_CRON:-0 8 * * mon}
+  FR_DEADLINE_ALERT_CRON: ${FR_DEADLINE_ALERT_CRON:-30 7 * * *}
+  FR_API_TOKEN: ${FR_API_TOKEN:-}
+  TZ: ${FR_SCHEDULER_TIMEZONE:-Europe/Madrid}
+
 services:
   db:
     image: postgres:16-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-funding}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB:-funding_radar}
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -20,14 +53,12 @@ services:
   api:
     build: .
     command: ["api"]
-    env_file: .env
-    environment:
-      FR_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-funding}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-funding_radar}
+    environment: *app-env
     volumes:
       - radardata:/data
-      - ./config:/app/config:ro
     ports:
-      - "127.0.0.1:8000:8000"
+      # La API sólo se publica en el propio servidor; el dashboard la usa por la red interna.
+      - "127.0.0.1:${FR_API_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
@@ -36,17 +67,15 @@ services:
       interval: 15s
       timeout: 5s
       retries: 10
+      start_period: 30s
     restart: unless-stopped
 
   worker:
     build: .
     command: ["worker"]
-    env_file: .env
-    environment:
-      FR_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-funding}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-funding_radar}
+    environment: *app-env
     volumes:
       - radardata:/data
-      - ./config:/app/config:ro
     depends_on:
       api:
         condition: service_healthy   # la API aplica las migraciones al arrancar
@@ -55,11 +84,13 @@ services:
   dashboard:
     build: .
     command: ["dashboard"]
-    env_file: .env
     environment:
-      FR_API_BASE_URL: http://api:8000
+      <<: *app-env
+      FR_DASHBOARD_PASSWORD: ${FR_DASHBOARD_PASSWORD:-}
     ports:
-      - "127.0.0.1:8501:8501"
+      # 127.0.0.1 = sólo accesible desde la propia máquina. En un servidor use FR_BIND_ADDRESS=0.0.0.0
+      # (o un proxy inverso) y defina SIEMPRE FR_DASHBOARD_PASSWORD.
+      - "${FR_BIND_ADDRESS:-127.0.0.1}:${FR_DASHBOARD_PORT:-8501}:8501"
     depends_on:
       api:
         condition: service_healthy

@@ -16,6 +16,23 @@
 | Sin envíos automáticos | ningún módulo envía solicitudes; las notificaciones son internas |
 | Credenciales en variables de entorno | `pydantic-settings` (`FR_*`), `.env` fuera del control de versiones |
 
+## Despliegue en un servidor con Portainer
+
+1. Stacks → **Add stack** → nombre `funding-radar` → método **Repository**.
+2. Repository URL: `https://github.com/isaacsabando/claude` · Reference: `refs/heads/main` · Compose path: `docker-compose.yml`.
+   Si el repositorio es privado, activar **Authentication** con un usuario de GitHub y un *personal access token* (no la contraseña).
+3. **Environment variables** (mínimo): `POSTGRES_PASSWORD`, `FR_DASHBOARD_PASSWORD`, `FR_BIND_ADDRESS=0.0.0.0`
+   y, si el puerto 8501 está ocupado, `FR_DASHBOARD_PORT`. Opcionales: las de `.env.example` (SMTP, Slack, IA...).
+4. **Deploy the stack**. Portainer construye la imagen desde el `Dockerfile` (primera vez: varios minutos).
+5. Panel: `http://<servidor>:<FR_DASHBOARD_PORT>`. La API queda publicada sólo en `127.0.0.1` del servidor.
+   Para exponerlo en Internet, ponerlo detrás del proxy inverso con HTTPS; nunca sin `FR_DASHBOARD_PASSWORD`.
+6. Primer rastreo inmediato: Containers → `funding-radar-worker-1` → **Console** (`/bin/sh`) → `funding-radar crawl`.
+7. Actualizar: Stack → **Pull and redeploy** (o activar *GitOps updates*).
+
+En Portainer no se monta `./config` (eso lo hace `docker-compose.override.yml` sólo en local): los pesos y tramos de
+puntuación se cambian en la pestaña **Configuración** del panel (se guardan en BD); el perfil de empresa, editando
+`config/company_profile.yaml` en el repositorio y redesplegando (o con `PATCH /config/company` en la API).
+
 ## Monitorización
 - `GET /runs`: últimas ejecuciones por fuente con errores.
 - `GET /sources`: `consecutive_failures`, `last_error`, `last_success_at`.

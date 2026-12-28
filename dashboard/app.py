@@ -1,6 +1,7 @@
 """Dashboard de Funding Radar (Streamlit). Consume la API REST (FR_API_BASE_URL)."""
 from __future__ import annotations
 
+import hmac
 import os
 from datetime import date, timedelta
 
@@ -13,6 +14,25 @@ TOKEN = os.environ.get("FR_API_TOKEN")
 HEADERS = {"X-API-Key": TOKEN} if TOKEN else {}
 
 st.set_page_config(page_title="Funding Radar", page_icon="📡", layout="wide")
+
+PASSWORD = os.environ.get("FR_DASHBOARD_PASSWORD")
+
+
+def require_password() -> None:
+    """Acceso con contraseña si FR_DASHBOARD_PASSWORD está definida (obligatorio si el panel se expone en red)."""
+    if not PASSWORD or st.session_state.get("authenticated"):
+        return
+    st.title("📡 Funding Radar")
+    pwd = st.text_input("Contraseña", type="password")
+    if pwd:
+        if hmac.compare_digest(pwd.encode(), PASSWORD.encode()):
+            st.session_state["authenticated"] = True
+            st.rerun()
+        st.error("Contraseña incorrecta")
+    st.stop()
+
+
+require_password()
 
 STATUS_BADGE = {"verified": "✅ verificado", "estimated": "🟡 estimado", "unknown": "⚪ desconocido"}
 CHECK_ICON = {"pass": "✅", "fail": "❌", "unknown": "❔"}

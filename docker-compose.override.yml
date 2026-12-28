@@ -1,0 +1,10 @@
+# Sólo para uso local (docker compose lo carga automáticamente; Portainer no).
+# Monta ./config para poder editar company_profile.yaml / scoring.yaml sin reconstruir la imagen:
+#   editar config/*.yaml  ->  docker compose restart  ->  docker compose run --rm worker rescore
+services:
+  api:
+    volumes:
+      - ./config:/app/config:ro
+  worker:
+    volumes:
+      - ./config:/app/config:ro
