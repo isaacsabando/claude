@@ -1,0 +1,15 @@
+<html><body style="font-family:Arial,sans-serif;max-width:680px">
+<h2>{% if kind == 'new_high' %}Nueva oportunidad prioritaria{% elif kind == 'change' %}Cambios detectados{% else %}Cierre próximo ({{ p.days_left }} días){% endif %}</h2>
+<h3>{{ p.title }}</h3>
+<ul>
+  <li><b>Puntuación:</b> {{ p.score }} ({{ p.priority }})</li>
+  <li><b>Organismo:</b> {{ p.organism or 'desconocido' }}</li>
+  <li><b>Modalidad:</b> {{ p.funding_type }}</li>
+  <li><b>Importe individual anual estimado:</b> {% if p.annual_individual_eur %}{{ '{:,.0f}'.format(p.annual_individual_eur) }} €{% else %}desconocido{% endif %}</li>
+  <li><b>Cierre:</b> {{ p.deadline or 'desconocido' }}</li>
+</ul>
+{% if p.changes %}<h4>Cambios</h4><ul>{% for c in p.changes %}<li>{{ c.kind }} – {{ c.field }}: {{ c.old }} → {{ c.new }}</li>{% endfor %}</ul>{% endif %}
+<p><b>Recomendación:</b> {{ p.recommendation }}</p>
+<p><a href="{{ p.official_url or p.source_url }}">Fuente oficial</a> · <a href="{{ p.source_url }}">Registro de origen</a></p>
+<p style="color:#666;font-size:12px">Funding Radar no envía solicitudes. Verifique siempre las bases oficiales.</p>
+</body></html>

@@ -1,0 +1,67 @@
+{
+ "id": 1145886,
+ "organo": {
+  "nivel1": "AUTONOMICA",
+  "nivel2": "CANTABRIA",
+  "nivel3": "SOCIEDAD PARA EL DESARROLLO REGIONAL DE CANTABRIA, S.A."
+ },
+ "sedeElectronica": "https://ayudas.sodercan.es",
+ "codigoBDNS": "944325",
+ "fechaRecepcion": "2026-11-24",
+ "instrumentos": [
+  {
+   "descripcion": "SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN "
+  }
+ ],
+ "tipoConvocatoria": "Concurrencia competitiva - canónica",
+ "presupuestoTotal": 135000,
+ "mrr": false,
+ "descripcion": "Resolución SOD/EIBT/24/26, de 24 de noviembre de 2026, convoca para 2026 la concesión de ayudas y premios del Programa para la creación y escalado de empresas innovadoras de base tecnológica (EIBT).REG (UE) 2023/2831 minimis, General.",
+ "descripcionLeng": null,
+ "tiposBeneficiarios": [
+  {
+   "descripcion": "PYME Y PERSONAS FÍSICAS QUE DESARROLLAN ACTIVIDAD ECONÓMICA"
+  }
+ ],
+ "sectores": [
+  {
+   "descripcion": "Investigación y desarrollo",
+   "codigo": "72"
+  }
+ ],
+ "regiones": [
+  {
+   "descripcion": "ES130 - Cantabria"
+  }
+ ],
+ "descripcionFinalidad": "Investigación, desarrollo e innovación",
+ "descripcionBasesReguladoras": "Orden IND/50/2024, de 24 de septiembre de 2024, por la que se establecen las bases reguladoras para la concesión de ayudas y premios en el marco del Programa para la creación y escalado de empresas innovadoras de base tecnológica (EIBT).",
+ "urlBasesReguladoras": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=410060",
+ "sePublicaDiarioOficial": true,
+ "abierto": false,
+ "fechaInicioSolicitud": null,
+ "fechaFinSolicitud": null,
+ "textInicio": "Día siguiente a la publicación del extracto en el BOC",
+ "textFin": "2 meses a contar desde el día siguiente a la publicación del extracto de la convocatoria en el BOC",
+ "ayudaEstado": null,
+ "urlAyudaEstado": null,
+ "fondos": [],
+ "reglamento": {
+  "descripcion": "REG (UE) 2023/2831 de minimis, General",
+  "orden": null
+ },
+ "objetivos": [],
+ "sectoresProductos": [],
+ "documentos": [
+  {
+   "id": 1562037,
+   "descripcion": "Documento de la convocatoria en español",
+   "nombreFic": "Convocatoria EIBT 2026.pdf",
+   "long": 527477,
+   "datMod": "2026-11-24",
+   "datPublicacion": "2026-11-24"
+  }
+ ],
+ "anuncios": [],
+ "advertencia": "(omitido en fixture)"
+}

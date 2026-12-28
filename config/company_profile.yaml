@@ -1,0 +1,67 @@
+# Perfil de la empresa usado por Eligibility Checker y Opportunity Scorer.
+# REVISAR Y COMPLETAR: los valores marcados con "SUPUESTO" son hipótesis iniciales.
+company:
+  name: "Mi Empresa Tecnológica S.L."
+  legal_form: "SL"
+  country: "ES"
+  # SUPUESTO: Galicia, deducido de que las fuentes iniciales incluyen IGAPE, GAIN y DOG. Cambiar si no aplica.
+  region_nuts2: "ES11"
+  region_name: "Galicia"
+  employees: 15
+  annual_turnover_eur: null        # completar (afecta a la definición de pyme)
+  balance_sheet_eur: null
+  founded_year: null               # completar (algunas ayudas exigen antigüedad máxima/mínima)
+  sme_category: "small"            # micro | small | medium (Recomendación 2003/361/CE)
+  is_startup: false
+  has_rd_department: true
+  certifications: []               # p.ej. ["ISO 27001", "Sello Pyme Innovadora"]
+  up_to_date_tax_and_social_security: true
+  minimis_received_last_3y_eur: 0  # para comprobar límites de minimis
+
+technology_profile:
+  # Palabras clave de encaje tecnológico (es/en). Peso relativo opcional.
+  primary:
+    - {term: "inteligencia artificial", weight: 1.0}
+    - {term: "artificial intelligence", weight: 1.0}
+    - {term: "machine learning", weight: 1.0}
+    - {term: "software", weight: 0.6}
+    - {term: "digitalización", weight: 0.7}
+    - {term: "digitalisation", weight: 0.7}
+    - {term: "digital", weight: 0.4}
+    - {term: "datos", weight: 0.5}
+    - {term: "data", weight: 0.5}
+    - {term: "cloud", weight: 0.6}
+    - {term: "ciberseguridad", weight: 0.8}
+    - {term: "cybersecurity", weight: 0.8}
+    - {term: "IoT", weight: 0.6}
+    - {term: "automatización", weight: 0.7}
+    - {term: "automation", weight: 0.7}
+  secondary:
+    - {term: "I+D", weight: 0.5}
+    - {term: "innovación", weight: 0.4}
+    - {term: "innovation", weight: 0.4}
+    - {term: "pyme", weight: 0.3}
+    - {term: "SME", weight: 0.3}
+    - {term: "startup", weight: 0.2}
+  excluded:   # penalizan fuertemente (sectores fuera de foco)
+    - "agrícola"
+    - "ganadería"
+    - "pesca"
+    - "vivienda"
+    - "doctorados industriales"
+
+target_exclusions:
+  # Si el TÍTULO indica que la convocatoria se dirige a personas físicas => no elegible (estimado)
+  person_terms: ["scholarship", "internship", "traineeship", "fellowship", "phd", "doctoral", "master students",
+                 "becas", "beca ", "prácticas", "doctorados", "personal investigador", "artistic mobility",
+                 "mobility grants", "students", "estudiantes", "victims"]
+  # Si el título o el inicio del texto indica beneficiarios públicos => elegibilidad incierta
+  public_terms: ["member states", "national authorities", "public authorities", "designated by", "ayuntamientos",
+                 "entidades locales", "administraciones públicas", "national cyber hub", "ministries"]
+
+capacity:
+  max_parallel_applications: 3
+  min_days_to_prepare: 15          # menos días hasta el cierre => penalización
+  can_cofinance_pct: 40            # % máximo de aportación propia asumible
+  accepts_consortium_lead: false
+  accepts_consortium_partner: true

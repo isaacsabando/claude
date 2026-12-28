@@ -1,0 +1,357 @@
+{
+ "apiVersion": "2.159",
+ "terms": "***",
+ "responseTime": 19,
+ "totalResults": 1027,
+ "pageNumber": 1,
+ "pageSize": 2,
+ "sort": "relevance",
+ "groupByField": "sortStatus",
+ "queryLanguage": {
+  "language": "en",
+  "probability": 0.0
+ },
+ "bestBets": [],
+ "results": [
+  {
+   "apiVersion": "2.159",
+   "reference": "50133076TOPICSen",
+   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-03",
+   "contentType": "text/plain",
+   "language": "en",
+   "databaseLabel": "SEDIA",
+   "database": "SEDIA",
+   "summary": "Pillar III: Science comes to town 2029",
+   "weight": 3.0,
+   "groupById": "2",
+   "accessRestriction": false,
+   "checksum": "3C0D286A6F3EACE84F21D7539810CD446EBCE2C054666EC715F07A3666C67E37",
+   "metadata": {
+    "latestInfos": [
+     "[]"
+    ],
+    "es_SortDate": [
+     "2026-12-08T00:00:00.000+0000"
+    ],
+    "keywords": [
+     "HORIZON-WIDERA-2027-05-ERA-03",
+     "HORIZON-WIDERA-2027-05"
+    ],
+    "language": [
+     "en"
+    ],
+    "type": [
+     "1"
+    ],
+    "focusArea": [],
+    "destinationDetails": [
+     "<p>The guiding policy framework of this destination is the Communication \"A New ERA for Research and Innovation\"<sup>[1]</sup>, the Council Recommendation on the Pact for Research and Innovation in Europe (Pact for R&amp;I)<sup>[2]</sup>, and the European Research Area (ERA) Policy Agenda (2025-2027)<sup>[3]</sup>. The funded actions will strengthen the ERA by promoting the freedom of movement of researchers, scientific knowledge, and technology and by providing new evidence for better-informed policymaking. More details on the ERA policy framework are in the introduction to the WIDERA work programme 2026-2027.</p><p>The EU Member States, Associated Countries, R&amp;I stakeholders, and the Commission work together to implement the ERA. This process is steered by the ERA Policy Agenda, which identifies specific ERA Actions (time-limited initiatives) and Structural Policies (long-term policies) designed to tackle concrete challenges faced by R&amp;I communities in Europe. This work programme is designed to support this process. The funded actions will build knowledge and capacities at the level of institutions and ecosystems to adopt reforms and practices in line with the ERA Policy Agenda, thereby contributing to the implementation of the ERA.</p><p>The destination will be implemented in synergy with the European Higher Education Area and the European Education Area, especially in relation to R&amp;I careers and institutional changes in universities and research organisations."
+    ],
+    "typeOfMGAs": [
+     "43027846"
+    ],
+    "callIdentifier": [
+     "HORIZON-WIDERA-2027-05"
+    ],
+    "callccm2Id": [
+     "50133109"
+    ],
+    "destinationGroup": [
+     "45355355"
+    ],
+    "DATASOURCE": [
+     "SEDIA"
+    ],
+    "links": [
+     "[]"
+    ],
+    "callTitle": [
+     "Enhancing the European R&I system"
+    ],
+    "frameworkProgramme": [
+     "43108390"
+    ],
+    "descriptionByte": [
+     "<p class=\"topicdescriptionkind\">Expected Outcome:</p><p>The successful proposal will deliver on the impact “Increased alignment of research with society’s needs, expectations and values”. Project results are expected to contribute to all of the following expected outcomes:</p><ul level=\"0\"><li>Strengthened capacity, networks and involvement of the participating cities in science communication and citizen engagement in science;</li><li>More informed, evidence-based policymaking and increased public engagement through inclusive and participatory discussions and debates on science and R&amp;I policy;</li><li>Improved attractiveness of diverse careers in R&amp;I for younger generations.</li> </ul><p class=\"topicdescriptionkind\">Scope:</p><p>This topic supports a small group of cities in organising and hosting a joint 1-year programme “Science comes to town 2029”. The programme should have a robust concept and brand focusing on connecting citizens and science while involving all relevant stakeholders (e.g., researchers, research funders, policymakers, publishers, citizens, civil society organisations, and business community).</p><p>Various events and activities should be organised, highlighting the latest R&amp;I developments and their contribution to society (including projects supported by national/regional/EU funds). Applicants should experiment with novel formats that are inclusive and participatory and engage diverse age and social groups at local, regional, and European leve"
+    ],
+    "identifier": [
+     "HORIZON-WIDERA-2027-05-ERA-03"
+    ],
+    "es_ContentType": [
+     "text/plain"
+    ],
+    "programmePeriod": [
+     "2021 - 2027"
+    ],
+    "deadlineDate": [
+     "2027-03-11T00:00:00.000+0000"
+    ],
+    "es_Combine": [
+     "2"
+    ],
+    "esST_URL": [
+     "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-03"
+    ],
+    "tags": [],
+    "cenTagsA": [
+     "TOPICS-037078",
+     "TOPICS-037079",
+     "TOPICS-037080",
+     "TOPICS-005675",
+     "TOPICS-001664",
+     "TOPICS-002142"
+    ],
+    "esDA_QueueDate": [
+     "2026-10-07T12:02:30.469+0200"
+    ],
+    "destinationDescription": [
+     "Reforming and enhancing the EU research and innovation system (2026-27)"
+    ],
+    "actions": [
+     "[{\"types\":[{\"typeOfAction\":\"HORIZON-CSA HORIZON Coordination and Support Actions\",\"typeOfMGA\":[{\"id\":43027846,\"abbreviation\":\"HORIZON-AG\",\"description\":\"HORIZON Action Grant Budget-Based\"}]}],\"status\":{\"id\":31094501,\"abbreviation\":\"Forthcoming\",\"description\":\"Forthcoming\"},\"plannedOpeningDate\":\"2026-12-08\",\"submissionProcedure\":{\"id\":31094504,\"abbreviation\":\"single-stage\",\"description\":\"single-stage\"},\"deadlineDates\":[\"2027-03-11\"]}]"
+    ],
+    "startDate": [
+     "2026-12-08T00:00:00.000+0000"
+    ],
+    "deadlineModel": [
+     "single-stage"
+    ],
+    "status": [
+     "31094501"
+    ],
+    "supportInfo": [
+     "<p><a href=\"https://webgate.ec.europa.eu/funding-tenders-opportunities/display/OM/Online+Manual\" rel=\"noopener noreferrer\" target=\"_blank\">Online Manual</a> is your guide on the procedures from proposal submission to managing your grant.</p><p><a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/guidance/programme-guide_horizon_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Horizon Europe Programme Guide</a> contains the detailed guidance to the structure, budget and political priorities of Horizon Europe.</p><p><a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/faq?isExactMatch=true&amp;status=0&amp;type=0,1&amp;order=DESC&amp;pageNumber=1&amp;pageSize=50&amp;sortBy=publicationDate\" rel=\"noopener noreferrer\" target=\"_blank\">Funding &amp; Tenders Portal FAQ</a> – find the answers to most frequently asked questions on submission of proposals, evaluation and grant management.</p><p><a href=\"https://research-and-innovation.ec.europa.eu/contact-us/research-enquiry-service_en\" rel=\"noopener noreferrer\" target=\"_blank\">Research Enquiry Service</a> – ask questions about any aspect of European research in general and the EU Research Framework Programmes in particular.</p><p><a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/ncp\" rel=\"noopener noreferrer\" target=\"_blank\">National Contact Points (NCPs)</a> – get guidance, practical information and assistance on participation in"
+    ],
+    "sepTemplate": [
+     "<p>The submission system is planned to be opened on the date stated on the topic header.</p>"
+    ],
+    "sortStatus": [
+     "2"
+    ],
+    "destination": [
+     "48080679"
+    ],
+    "topicConditions": [
+     "<div class=\"eui-u-mt-l>\"><h4>General conditions</h4><div><h4>1. Admissibility Conditions: Proposal page limit and layout</h4><div class=\"eui-u-mt-s\"><p><strong><em>﻿</em></strong>described in <a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Annex A</a> and <a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Annex E</a> of the Horizon Europe Work Programme General Annexes.</p><p><strong>Proposal page limits and layout:</strong> described in Part B of the Application Form available in the Submission System.</p></div></div><div><h4>2. Eligible Countries</h4><div class=\"eui-u-mt-s\"><p>described in <a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Annex B</a> of the Work Programme General Annexes.</p><p>A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the <a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/guidance/programme-guide_horizon_en.pd"
+    ],
+    "title": [
+     "Pillar III: Science comes to town 2029"
+    ],
+    "esST_checksum": [
+     "3C0D286A6F3EACE84F21D7539810CD446EBCE2C054666EC715F07A3666C67E37"
+    ],
+    "esST_FileName": [
+     "file.txt"
+    ],
+    "ccm2Id": [
+     "50133076"
+    ],
+    "REFERENCE": [
+     "50133076TOPICSen"
+    ],
+    "programmeDivision": [
+     "43121702",
+     "43121757",
+     "43108390"
+    ],
+    "crossCuttingPriorities": [
+     "DigitalAgenda",
+     "AI"
+    ],
+    "esDA_FirstIngestDate": [
+     "2026-01-16T11:18:02.165+0100"
+    ],
+    "esDA_IngestDate": [
+     "2026-10-07T12:02:30.503+0200"
+    ],
+    "typesOfAction": [
+     "HORIZON Coordination and Support Actions"
+    ],
+    "url": [
+     "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-03"
+    ],
+    "allowPartnerSearch": [
+     "true"
+    ],
+    "budgetOverview": [
+     "{\"budgetYearsColumns\":[\"2027\"],\"budgetTopicActionMap\":{\"112961\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-05 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\"expectedGrants\":1,\"minContribution\":3000000,\"maxContribution\":3000000,\"budgetYearMap\":{\"2027\":\"3000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}],\"112960\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-02 - HORIZON-CSA HORIZON Coordination and Support Actions\",\"expectedGrants\":15,\"minContribution\":2000000,\"maxContribution\":2000000,\"budgetYearMap\":{\"2027\":\"29000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}],\"112962\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-04 - HORIZON-CSA HORIZON Coordination and Support Actions\",\"expectedGrants\":2,\"minContribution\":1000000,\"maxContribution\":1000000,\"budgetYearMap\":{\"2027\":\"2000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}],\"112959\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-01 - HORIZON-CSA HORIZON Coordination and Support Actions\",\"expectedGrants\":1,\"minContribution\":2000000,\"maxContribution\":2000000,\"budgetYearMap\":{\"2027\":\"2000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}],\"112958\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-03 - HORIZON-CSA HORIZON Coordination and Support Actions\",\"expectedGrants\":1,\"minContribution\":6000000,\"maxContribution\":6000000,\"budgetYearMap\":{\"2027\":\"6000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}]}}"
+    ],
+    "specificObjective": []
+   },
+   "enrichedMetadata": {},
+   "children": [],
+   "highlightedFragments": [],
+   "citation": "Pillar III: Science comes to town 2029. Available at: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-03"
+  },
+  {
+   "apiVersion": "2.159",
+   "reference": "50133091TOPICSen",
+   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-02",
+   "contentType": "text/plain",
+   "language": "en",
+   "databaseLabel": "SEDIA",
+   "database": "SEDIA",
+   "summary": "Pillar II: Talent ecosystems for attractive early research careers",
+   "weight": 3.0,
+   "groupById": "2",
+   "accessRestriction": false,
+   "checksum": "31BAD860FDD1372A3C8F041C22F30EC0D28B780A8ECC17D4C9C400129BF24D7C",
+   "metadata": {
+    "latestInfos": [
+     "[]"
+    ],
+    "es_SortDate": [
+     "2026-12-08T00:00:00.000+0000"
+    ],
+    "keywords": [
+     "HORIZON-WIDERA-2027-05-ERA-02",
+     "HORIZON-WIDERA-2027-05"
+    ],
+    "language": [
+     "en"
+    ],
+    "type": [
+     "1"
+    ],
+    "focusArea": [],
+    "destinationDetails": [
+     "<p>The guiding policy framework of this destination is the Communication \"A New ERA for Research and Innovation\"<sup>[1]</sup>, the Council Recommendation on the Pact for Research and Innovation in Europe (Pact for R&amp;I)<sup>[2]</sup>, and the European Research Area (ERA) Policy Agenda (2025-2027)<sup>[3]</sup>. The funded actions will strengthen the ERA by promoting the freedom of movement of researchers, scientific knowledge, and technology and by providing new evidence for better-informed policymaking. More details on the ERA policy framework are in the introduction to the WIDERA work programme 2026-2027.</p><p>The EU Member States, Associated Countries, R&amp;I stakeholders, and the Commission work together to implement the ERA. This process is steered by the ERA Policy Agenda, which identifies specific ERA Actions (time-limited initiatives) and Structural Policies (long-term policies) designed to tackle concrete challenges faced by R&amp;I communities in Europe. This work programme is designed to support this process. The funded actions will build knowledge and capacities at the level of institutions and ecosystems to adopt reforms and practices in line with the ERA Policy Agenda, thereby contributing to the implementation of the ERA.</p><p>The destination will be implemented in synergy with the European Higher Education Area and the European Education Area, especially in relation to R&amp;I careers and institutional changes in universities and research organisations."
+    ],
+    "typeOfMGAs": [
+     "43027849"
+    ],
+    "callIdentifier": [
+     "HORIZON-WIDERA-2027-05"
+    ],
+    "callccm2Id": [
+     "50133109"
+    ],
+    "destinationGroup": [
+     "45355355"
+    ],
+    "DATASOURCE": [
+     "SEDIA"
+    ],
+    "links": [
+     "[]"
+    ],
+    "callTitle": [
+     "Enhancing the European R&I system"
+    ],
+    "frameworkProgramme": [
+     "43108390"
+    ],
+    "descriptionByte": [
+     "<p class=\"topicdescriptionkind\">Expected Outcome:</p><p>Proposals will deliver on the impact of “Improved research careers and mobility, based on the European framework for research careers, fostering knowledge flows and career interoperability across sectors and countries”<sup>[1]</sup>, contributing to the ERA Structural Policy “Making research careers more attractive and sustainable, and support mobility”. Project results are expected to contribute to the following outcomes:</p><ul level=\"0\"><li>Creation of talent ecosystems<sup>[2]</sup>, as integrated networks where research performing public (including higher education institutions) and private organisations, in particular industrial actors and research-intensive businesses, have established close and coordinated cooperation, fostering among others the employability, skills, career development, mobility, career interoperability, and well-being of researchers and other R&amp;I staff;</li><li>Implementation of organisational changes by participating organisations to mainstream the principles of the European framework for research careers and of the European Charter for Researchers, resulting in researchers benefitting from attractive working and employment conditions and diversified career development opportunities, with spillover effects on other R&amp;I staff;</li><li>Well-connected talent ecosystems through regular cooperation between different projects established under this topic and other ongoing actions<sup>[3]</su"
+    ],
+    "identifier": [
+     "HORIZON-WIDERA-2027-05-ERA-02"
+    ],
+    "es_ContentType": [
+     "text/plain"
+    ],
+    "programmePeriod": [
+     "2021 - 2027"
+    ],
+    "deadlineDate": [
+     "2027-03-11T00:00:00.000+0000"
+    ],
+    "es_Combine": [
+     "2"
+    ],
+    "esST_URL": [
+     "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-02"
+    ],
+    "tags": [],
+    "cenTagsA": [
+     "TOPICS-042970",
+     "TOPICS-000225",
+     "TOPICS-004854",
+     "TOPICS-006351",
+     "TOPICS-001015"
+    ],
+    "esDA_QueueDate": [
+     "2026-10-07T12:22:58.863+0200"
+    ],
+    "destinationDescription": [
+     "Reforming and enhancing the EU research and innovation system (2026-27)"
+    ],
+    "actions": [
+     "[{\"types\":[{\"typeOfAction\":\"HORIZON-CSA HORIZON Coordination and Support Actions\",\"typeOfMGA\":[{\"id\":43027849,\"abbreviation\":\"HORIZON-AG-LS\",\"description\":\"HORIZON Lump Sum Grant\"}]}],\"status\":{\"id\":31094501,\"abbreviation\":\"Forthcoming\",\"description\":\"Forthcoming\"},\"plannedOpeningDate\":\"2026-12-08\",\"submissionProcedure\":{\"id\":31094504,\"abbreviation\":\"single-stage\",\"description\":\"single-stage\"},\"deadlineDates\":[\"2027-03-11\"]}]"
+    ],
+    "startDate": [
+     "2026-12-08T00:00:00.000+0000"
+    ],
+    "deadlineModel": [
+     "single-stage"
+    ],
+    "status": [
+     "31094501"
+    ],
+    "supportInfo": [
+     "<p><a href=\"https://webgate.ec.europa.eu/funding-tenders-opportunities/display/OM/Online+Manual\" rel=\"noopener noreferrer\" target=\"_blank\">Online Manual</a> is your guide on the procedures from proposal submission to managing your grant.</p><p><a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/guidance/programme-guide_horizon_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Horizon Europe Programme Guide</a> contains the detailed guidance to the structure, budget and political priorities of Horizon Europe.</p><p><a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/faq?isExactMatch=true&amp;status=0&amp;type=0,1&amp;order=DESC&amp;pageNumber=1&amp;pageSize=50&amp;sortBy=publicationDate\" rel=\"noopener noreferrer\" target=\"_blank\">Funding &amp; Tenders Portal FAQ</a> – find the answers to most frequently asked questions on submission of proposals, evaluation and grant management.</p><p><a href=\"https://research-and-innovation.ec.europa.eu/contact-us/research-enquiry-service_en\" rel=\"noopener noreferrer\" target=\"_blank\">Research Enquiry Service</a> – ask questions about any aspect of European research in general and the EU Research Framework Programmes in particular.</p><p><a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/ncp\" rel=\"noopener noreferrer\" target=\"_blank\">National Contact Points (NCPs)</a> – get guidance, practical information and assistance on participation in"
+    ],
+    "sepTemplate": [
+     "<p>The submission system is planned to be opened on the date stated on the topic header.</p>"
+    ],
+    "sortStatus": [
+     "2"
+    ],
+    "destination": [
+     "48080679"
+    ],
+    "topicConditions": [
+     "<div class=\"eui-u-mt-l>\"><h4>General conditions</h4><div><h4>1. Admissibility Conditions: Proposal page limit and layout</h4><div class=\"eui-u-mt-s\"><p><strong><em>﻿</em></strong>described in <a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Annex A</a> and <a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Annex E</a> of the Horizon Europe Work Programme General Annexes.</p><p><strong>Proposal page limits and layout:</strong> described in Part B of the Application Form available in the Submission System.</p></div></div><div><h4>2. Eligible Countries</h4><div class=\"eui-u-mt-s\"><p>described in <a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/wp-call/2026-2027/wp-15-general-annexes_horizon-2026-2027_en.pdf\" rel=\"noopener noreferrer\" target=\"_blank\">Annex B</a> of the Work Programme General Annexes.</p><p>A number of non-EU/non-Associated Countries that are not automatically eligible for funding have made specific provisions for making funding available for their participants in Horizon Europe projects. See the information in the <a href=\"https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/horizon/guidance/programme-guide_horizon_en.pd"
+    ],
+    "title": [
+     "Pillar II: Talent ecosystems for attractive early research careers"
+    ],
+    "esST_checksum": [
+     "31BAD860FDD1372A3C8F041C22F30EC0D28B780A8ECC17D4C9C400129BF24D7C"
+    ],
+    "esST_FileName": [
+     "file.txt"
+    ],
+    "ccm2Id": [
+     "50133091"
+    ],
+    "REFERENCE": [
+     "50133091TOPICSen"
+    ],
+    "programmeDivision": [
+     "43121702",
+     "43121757",
+     "43108390"
+    ],
+    "crossCuttingPriorities": [
+     "DigitalAgenda",
+     "AI"
+    ],
+    "esDA_FirstIngestDate": [
+     "2026-01-16T11:18:10.316+0100"
+    ],
+    "esDA_IngestDate": [
+     "2026-10-07T12:22:58.871+0200"
+    ],
+    "typesOfAction": [
+     "HORIZON Coordination and Support Actions"
+    ],
+    "url": [
+     "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-02"
+    ],
+    "allowPartnerSearch": [
+     "true"
+    ],
+    "budgetOverview": [
+     "{\"budgetYearsColumns\":[\"2027\"],\"budgetTopicActionMap\":{\"112961\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-05 - HORIZON-RIA HORIZON  Research and Innovation Actions\",\"expectedGrants\":1,\"minContribution\":3000000,\"maxContribution\":3000000,\"budgetYearMap\":{\"2027\":\"3000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}],\"112960\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-02 - HORIZON-CSA HORIZON Coordination and Support Actions\",\"expectedGrants\":15,\"minContribution\":2000000,\"maxContribution\":2000000,\"budgetYearMap\":{\"2027\":\"29000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}],\"112962\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-04 - HORIZON-CSA HORIZON Coordination and Support Actions\",\"expectedGrants\":2,\"minContribution\":1000000,\"maxContribution\":1000000,\"budgetYearMap\":{\"2027\":\"2000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}],\"112959\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-01 - HORIZON-CSA HORIZON Coordination and Support Actions\",\"expectedGrants\":1,\"minContribution\":2000000,\"maxContribution\":2000000,\"budgetYearMap\":{\"2027\":\"2000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}],\"112958\":[{\"action\":\"HORIZON-WIDERA-2027-05-ERA-03 - HORIZON-CSA HORIZON Coordination and Support Actions\",\"expectedGrants\":1,\"minContribution\":6000000,\"maxContribution\":6000000,\"budgetYearMap\":{\"2027\":\"6000000\"},\"plannedOpeningDate\":\"2026-12-08\",\"deadlineModel\":\"single-stage\",\"deadlineDates\":[\"2027-03-11\"]}]}}"
+    ],
+    "specificObjective": []
+   },
+   "enrichedMetadata": {},
+   "children": [],
+   "highlightedFragments": [],
+   "citation": "Pillar II: Talent ecosystems for attractive early research careers. Available at: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/topic-details/HORIZON-WIDERA-2027-05-ERA-02"
+  }
+ ],
+ "warnings": []
+}

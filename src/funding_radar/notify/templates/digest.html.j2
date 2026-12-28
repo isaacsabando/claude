@@ -1,0 +1,13 @@
+{% macro row(c) %}<tr><td>{{ c.score }}</td><td><a href="{{ c.official_url or c.source_url }}">{{ c.title[:120] }}</a></td><td>{{ c.funding_type }}</td><td>{% if c.annual_individual_eur %}{{ '{:,.0f}'.format(c.annual_individual_eur) }} €{% else %}?{% endif %}</td><td>{{ c.deadline or '?' }}</td></tr>{% endmacro %}
+<html><body style="font-family:Arial,sans-serif;max-width:900px">
+<h2>Funding Radar – resumen semanal ({{ p.date }})</h2>
+{% for title, items in [('Mejores oportunidades abiertas', p.top), ('Nuevas esta semana', p.new), ('Cierran en las próximas 3 semanas', p.deadlines)] %}
+<h3>{{ title }}</h3>
+{% if items %}<table border="1" cellpadding="4" cellspacing="0" style="border-collapse:collapse;font-size:13px">
+<tr><th>Punt.</th><th>Convocatoria</th><th>Modalidad</th><th>Individual/año</th><th>Cierre</th></tr>
+{% for c in items %}{{ row(c) }}{% endfor %}</table>{% else %}<p>Sin elementos.</p>{% endif %}
+{% endfor %}
+<h3>Cambios relevantes</h3>
+{% if p.changed %}<ul>{% for ch in p.changed %}<li><b>{{ ch.call.title[:120] }}</b>: {% for c in ch.changes %}{{ c.kind }} ({{ c.old }} → {{ c.new }}) {% endfor %}</li>{% endfor %}</ul>{% else %}<p>Sin cambios.</p>{% endif %}
+<p style="color:#666;font-size:12px">Datos extraídos de fuentes oficiales; los marcados como estimados deben verificarse en las bases.</p>
+</body></html>

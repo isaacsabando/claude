@@ -1,0 +1,67 @@
+{
+ "id": 1145727,
+ "organo": {
+  "nivel1": "AUTONOMICA",
+  "nivel2": "COMUNIDAD FORAL DE NAVARRA",
+  "nivel3": "DEPARTAMENTO DE UNIVERSIDAD, INNOVACION Y TRANSFORMACION DIGITAL"
+ },
+ "sedeElectronica": "https://www.navarra.es/eu/tramiteak/on/-/line/bonos-sinai-para-transferencia-de-conocimiento",
+ "codigoBDNS": "944166",
+ "fechaRecepcion": "2026-11-23",
+ "instrumentos": [
+  {
+   "descripcion": "SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN "
+  }
+ ],
+ "tipoConvocatoria": "Concurrencia competitiva - canónica",
+ "presupuestoTotal": 200000,
+ "mrr": false,
+ "descripcion": "Convocatoria de Bonos SINAIDi para transferencia del conocimiento 2027",
+ "descripcionLeng": null,
+ "tiposBeneficiarios": [
+  {
+   "descripcion": "PYME Y PERSONAS FÍSICAS QUE DESARROLLAN ACTIVIDAD ECONÓMICA"
+  }
+ ],
+ "sectores": [
+  {
+   "descripcion": "Investigación y desarrollo experimental en ciencias naturales y técnicas",
+   "codigo": "72.1"
+  }
+ ],
+ "regiones": [
+  {
+   "descripcion": "ES22 - COMUNIDAD FORAL DE NAVARRA"
+  }
+ ],
+ "descripcionFinalidad": "Investigación, desarrollo e innovación",
+ "descripcionBasesReguladoras": "Bonos SINAIDi para transferencia de conocimiento",
+ "urlBasesReguladoras": "https://www.navarra.es/es/tramites/on/-/line/bonos-sinai-para-transferencia-de-conocimiento",
+ "sePublicaDiarioOficial": true,
+ "abierto": false,
+ "fechaInicioSolicitud": "2027-01-01",
+ "fechaFinSolicitud": "2027-02-26",
+ "textInicio": "El plazo para la presentación de las solicitudes comenzará el día 1 de enero de 2027",
+ "textFin": " El plazo para la presentación de las solicitudes finalizará el 26 de febrero de 2027",
+ "ayudaEstado": null,
+ "urlAyudaEstado": null,
+ "fondos": [],
+ "reglamento": {
+  "descripcion": "REG (UE) 2023/2831 de minimis, General",
+  "orden": null
+ },
+ "objetivos": [],
+ "sectoresProductos": [],
+ "documentos": [
+  {
+   "id": 1561728,
+   "descripcion": "Texto en castellano de la convocatoria",
+   "nombreFic": "Resolución de aprobación de las BBRR_01_285E-2026.pdf",
+   "long": 513362,
+   "datMod": "2026-11-23",
+   "datPublicacion": "2026-11-23"
+  }
+ ],
+ "anuncios": [],
+ "advertencia": "(omitido en fixture)"
+}

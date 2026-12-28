@@ -1,0 +1,11 @@
+Funding Radar – resumen semanal ({{ p.date }})
+{% for title, items in [('MEJORES OPORTUNIDADES ABIERTAS', p.top), ('NUEVAS ESTA SEMANA', p.new), ('CIERRAN EN 3 SEMANAS', p.deadlines)] %}
+== {{ title }} ==
+{% for c in items %}[{{ c.score }}] {{ c.title[:110] }} | {{ c.funding_type }} | cierre {{ c.deadline or '?' }}
+    {{ c.official_url or c.source_url }}
+{% else %}(sin elementos)
+{% endfor %}{% endfor %}
+== CAMBIOS ==
+{% for ch in p.changed %}- {{ ch.call.title[:110] }}: {% for c in ch.changes %}{{ c.kind }} ({{ c.old }} -> {{ c.new }}) {% endfor %}
+{% else %}(sin cambios)
+{% endfor %}

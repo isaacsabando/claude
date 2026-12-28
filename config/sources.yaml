@@ -1,0 +1,105 @@
+# Source Registry inicial. tier 1 = MVP (conector implementado y activo).
+# Los tiers 2-4 se registran como "candidate"/"paused" y se activan progresivamente
+# tras validar la calidad de resultados (ver docs/ROADMAP.md y docs/SOURCES.md).
+sources:
+  - key: bdns
+    name: "BDNS – Sistema Nacional de Publicidad de Subvenciones"
+    base_url: "https://www.infosubvenciones.es/bdnstrans/api"
+    method: api
+    connector: bdns
+    reliability: official_aggregator
+    jurisdiction: ES
+    tier: 1
+    status: active
+    check_every_hours: 12
+    min_interval_s: 1.0
+    terms_url: "https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal"
+    config:
+      lookback_days: 21
+      page_size: 50
+      max_pages: 20
+      beneficiary_type_ids: [3]          # 3 = PYME y personas físicas con actividad económica
+      purpose_ids: [17, 13, 14, 18]      # I+D+i, Industria y energía, Comercio/turismo/pymes, Otras económicas
+      fetch_detail: true
+      download_documents: true
+      max_documents_per_call: 3
+  - key: eu_ft
+    name: "EU Funding & Tenders Portal – grants (topics)"
+    base_url: "https://api.tech.ec.europa.eu/search-api/prod/rest/search"
+    method: api
+    connector: eu_ft
+    reliability: official_aggregator
+    jurisdiction: EU
+    tier: 1
+    status: active
+    check_every_hours: 24
+    min_interval_s: 2.0
+    terms_url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/legalnotice"
+    config:
+      types: ["1", "2"]                     # 1/2 = grant topics/calls
+      statuses: ["31094501", "31094502"]    # forthcoming, open
+      page_size: 100
+      max_pages: 15
+  - key: eu_ft_cascade
+    name: "EU Funding & Tenders Portal – Cascade funding (competitive calls / FSTP)"
+    base_url: "https://api.tech.ec.europa.eu/search-api/prod/rest/search"
+    method: api
+    connector: eu_ft
+    reliability: official_aggregator
+    jurisdiction: EU
+    tier: 1
+    status: active
+    check_every_hours: 24
+    min_interval_s: 2.0
+    terms_url: "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/support/legalnotice"
+    config:
+      types: ["8"]                          # 8 = competitive calls (open calls for third parties)
+      statuses: ["31094501", "31094502"]
+      page_size: 100
+      max_pages: 5
+  - key: cascade_hub
+    name: "Cascade Funding Hub (agregador privado, sólo pistas)"
+    base_url: "https://cascadefunding.eu"
+    method: wp_rest
+    connector: cascade_hub
+    reliability: third_party
+    jurisdiction: EU
+    tier: 1
+    status: active
+    check_every_hours: 24
+    min_interval_s: 3.0
+    terms_url: "https://cascadefunding.eu/legal-disclaimer/"
+    notes: "Revisar condiciones de uso. Se guarda sólo metadato + enlace; requiere verificación en la web oficial."
+    config:
+      category_id: 10   # categoría 'open-calls'
+      per_page: 20
+      max_pages: 3
+
+  # ---------- Tier 2: nacionales con interfaz estructurada o RSS (pendiente de validar) ----------
+  - {key: boe, name: "BOE – API de datos abiertos (sumario)", base_url: "https://www.boe.es/datosabiertos/api/", method: api, reliability: official, jurisdiction: ES, tier: 2, status: candidate, terms_url: "https://www.boe.es/datosabiertos/"}
+  - {key: cdti, name: "CDTI – convocatorias y ayudas", base_url: "https://www.cdti.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Muchas convocatorias CDTI también aparecen en BDNS: verificar solapamiento antes de rastrear"}
+  - {key: redes, name: "Red.es – convocatorias", base_url: "https://www.red.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
+  - {key: aei, name: "Agencia Estatal de Investigación", base_url: "https://www.aei.gob.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
+  - {key: enisa, name: "ENISA – préstamos participativos", base_url: "https://www.enisa.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
+  - {key: incibe, name: "INCIBE – convocatorias y compra pública", base_url: "https://www.incibe.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
+  - {key: ipyme, name: "IPYME – guía de ayudas", base_url: "https://ipyme.org", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
+  - {key: icex, name: "ICEX", base_url: "https://www.icex.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate}
+  - {key: eoi, name: "EOI – programas para pymes", base_url: "https://www.eoi.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate}
+  - {key: place, name: "Plataforma de Contratación del Sector Público (ATOM/sindicación)", base_url: "https://contrataciondelestado.es", method: rss, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Ofrece ficheros ATOM de licitaciones. Filtrar por CPV TIC y procedimientos de CPI"}
+  - {key: one, name: "Plataforma ONE (Oficina Nacional de Emprendimiento)", base_url: "https://one.gob.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate}
+  # ---------- Autonómicas (Galicia) ----------
+  - {key: igape, name: "IGAPE – ayudas", base_url: "https://www.igape.es", method: html, reliability: official, jurisdiction: ES-GA, tier: 2, status: candidate, notes: "La mayoría de líneas IGAPE se publican en BDNS y DOG: usar como verificación"}
+  - {key: gain, name: "GAIN – Axencia Galega de Innovación", base_url: "https://gain.xunta.gal", method: html, reliability: official, jurisdiction: ES-GA, tier: 2, status: candidate}
+  - {key: dog, name: "DOG – Diario Oficial de Galicia", base_url: "https://www.xunta.gal/diario-oficial-galicia", method: rss, reliability: official, jurisdiction: ES-GA, tier: 3, status: candidate}
+  # ---------- Europeas ----------
+  - {key: ted, name: "TED – Tenders Electronic Daily (API v3)", base_url: "https://api.ted.europa.eu", method: api, reliability: official, jurisdiction: EU, tier: 2, status: candidate, notes: "API de búsqueda oficial; filtrar CPV 72*, 48*, 73* (I+D) y procedimientos de innovación"}
+  - {key: eic, name: "EIC (vía F&T Portal)", base_url: "https://eic.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Topics EIC ya cubiertos por eu_ft"}
+  - {key: eit, name: "EIT y KICs", base_url: "https://eit.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
+  - {key: digital_europe, name: "Digital Europe (vía F&T Portal)", base_url: "https://digital-strategy.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Topics DIGITAL ya cubiertos por eu_ft"}
+  - {key: eureka, name: "Eureka / Eurostars", base_url: "https://eureka.dev", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
+  - {key: innowwide, name: "Innowwide", base_url: "https://www.innowwide.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
+  - {key: ngi, name: "Next Generation Internet (NGI)", base_url: "https://ngi.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
+  - {key: nlnet, name: "NLnet Foundation", base_url: "https://nlnet.nl", method: rss, reliability: official, jurisdiction: EU, tier: 2, status: candidate, notes: "Convocatorias periódicas NGI Zero (cascade). Comprobar feed oficial"}
+  - {key: interreg, name: "Interreg (keep.eu / programas)", base_url: "https://interreg.eu", method: html, reliability: official, jurisdiction: EU, tier: 4, status: candidate}
+  - {key: esa, name: "ESA – business applications / open calls", base_url: "https://business.esa.int", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
+  - {key: een, name: "Enterprise Europe Network", base_url: "https://een.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 4, status: candidate}

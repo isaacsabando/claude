@@ -1,0 +1,8 @@
+{{ p.title }}
+Puntuación: {{ p.score }} ({{ p.priority }}) | Organismo: {{ p.organism or 'desconocido' }} | Modalidad: {{ p.funding_type }}
+Importe individual anual estimado: {% if p.annual_individual_eur %}{{ '{:,.0f}'.format(p.annual_individual_eur) }} €{% else %}desconocido{% endif %}
+Cierre: {{ p.deadline or 'desconocido' }}{% if p.days_left %} ({{ p.days_left }} días){% endif %}
+{% if p.changes %}Cambios:{% for c in p.changes %}
+ - {{ c.kind }} {{ c.field }}: {{ c.old }} -> {{ c.new }}{% endfor %}
+{% endif %}Recomendación: {{ p.recommendation }}
+Fuente oficial: {{ p.official_url or p.source_url }}

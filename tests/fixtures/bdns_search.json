@@ -1,0 +1,90 @@
+{
+ "content": [
+  {
+   "id": 1145886,
+   "mrr": false,
+   "numeroConvocatoria": "944325",
+   "descripcion": "Resolución SOD/EIBT/24/26, de 24 de noviembre de 2026, convoca para 2026 la concesión de ayudas y premios del Programa para la creación y escalado de empresas innovadoras de base tecnológica (EIBT).REG (UE) 2023/2831 minimis, General.",
+   "descripcionLeng": null,
+   "fechaRecepcion": "2026-11-24",
+   "nivel1": "AUTONOMICA",
+   "nivel2": "CANTABRIA",
+   "nivel3": "SOCIEDAD PARA EL DESARROLLO REGIONAL DE CANTABRIA, S.A.",
+   "codigoInvente": "INV00005144"
+  },
+  {
+   "id": 1145883,
+   "mrr": false,
+   "numeroConvocatoria": "944322",
+   "descripcion": "Resolución SOD/EIBT/24/26, de 24 de noviembre de 2026, convoca para 2026 la concesión de ayudas y premios del Programa para la creación y escalado de empresas innovadoras de base tecnológica (EIBT).REG (UE) 1408/2013 de minimis, Agrícola.",
+   "descripcionLeng": null,
+   "fechaRecepcion": "2026-11-24",
+   "nivel1": "AUTONOMICA",
+   "nivel2": "CANTABRIA",
+   "nivel3": "SOCIEDAD PARA EL DESARROLLO REGIONAL DE CANTABRIA, S.A.",
+   "codigoInvente": "INV00005144"
+  },
+  {
+   "id": 1145862,
+   "mrr": false,
+   "numeroConvocatoria": "944301",
+   "descripcion": "Resolución SOD/EIBT/24/26, de 24 de noviembre de 2026, convoca para 2026 la concesión de ayudas y premios del programa para la creación y escalado de empresas innovadoras de base tecnológica (EIBT).REG (UE) 717/2014 minimis sector pesca y acuicultura.",
+   "descripcionLeng": null,
+   "fechaRecepcion": "2026-11-24",
+   "nivel1": "AUTONOMICA",
+   "nivel2": "CANTABRIA",
+   "nivel3": "SOCIEDAD PARA EL DESARROLLO REGIONAL DE CANTABRIA, S.A.",
+   "codigoInvente": "INV00005144"
+  },
+  {
+   "id": 1145727,
+   "mrr": false,
+   "numeroConvocatoria": "944166",
+   "descripcion": "Convocatoria de Bonos SINAIDi para transferencia del conocimiento 2027",
+   "descripcionLeng": null,
+   "fechaRecepcion": "2026-11-23",
+   "nivel1": "AUTONOMICA",
+   "nivel2": "COMUNIDAD FORAL DE NAVARRA",
+   "nivel3": "DEPARTAMENTO DE UNIVERSIDAD, INNOVACION Y TRANSFORMACION DIGITAL",
+   "codigoInvente": null
+  },
+  {
+   "id": 1145688,
+   "mrr": false,
+   "numeroConvocatoria": "944127",
+   "descripcion": "Convocatoria de doctorados industriales (DI) 2026",
+   "descripcionLeng": "Convocatòria de doctorats industrials (DI) 2026",
+   "fechaRecepcion": "2026-11-23",
+   "nivel1": "AUTONOMICA",
+   "nivel2": "CATALUÑA",
+   "nivel3": "AGÈNCIA DE GESTIÓ D'AJUTS UNIVERSITARIS I DE RECERCA (AGAUR)",
+   "codigoInvente": "INV00000068"
+  }
+ ],
+ "pageable": {
+  "sort": {
+   "sorted": true,
+   "unsorted": false,
+   "empty": false
+  },
+  "pageNumber": 0,
+  "pageSize": 5,
+  "offset": 0,
+  "unpaged": false,
+  "paged": true
+ },
+ "last": false,
+ "totalElements": 29,
+ "totalPages": 6,
+ "first": true,
+ "sort": {
+  "sorted": true,
+  "unsorted": false,
+  "empty": false
+ },
+ "numberOfElements": 5,
+ "size": 5,
+ "number": 0,
+ "empty": false,
+ "advertencia": "(omitido en fixture)"
+}

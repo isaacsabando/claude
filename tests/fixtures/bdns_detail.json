@@ -1,0 +1,72 @@
+{
+ "id": 1145457,
+ "organo": {
+  "nivel1": "AUTONOMICA",
+  "nivel2": "CATALUÑA",
+  "nivel3": "DEPARTAMENT DE RECERCA I UNIVERSITATS "
+ },
+ "sedeElectronica": null,
+ "codigoBDNS": "943896",
+ "fechaRecepcion": "2026-11-23",
+ "instrumentos": [
+  {
+   "descripcion": "SUBVENCIÓN Y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN "
+  }
+ ],
+ "tipoConvocatoria": "Concesión directa - instrumental",
+ "presupuestoTotal": 1000000,
+ "mrr": false,
+ "descripcion": "Subvención directa a la FPRDSJD para el financiamiento de gastos de inversión del proyecto HOSPITALITY 5.0: Ecosistema de Innovación, Investigación y Tecnología para el Bienestar Integral y la Calidad de Vida de la Población Vulnerable de Sant Boi",
+ "descripcionLeng": "Subvenció directa a la FPRDSJD per finançar despeses d'inversió del projecte HOSPITALITY 5.0: Ecosistema d'Innovació, Recerca i Tecnologia per al Benestar Integral i la Qualitat de Vida de la Població Vulnerable de Sant Boi de Llobregat, 2026-2027",
+ "tiposBeneficiarios": [
+  {
+   "descripcion": "PERSONAS JURÍDICAS QUE NO DESARROLLAN ACTIVIDAD ECONÓMICA"
+  }
+ ],
+ "sectores": [
+  {
+   "descripcion": "Investigación y desarrollo",
+   "codigo": "72"
+  }
+ ],
+ "regiones": [
+  {
+   "descripcion": "ES51 - CATALUÑA"
+  }
+ ],
+ "descripcionFinalidad": "Investigación, desarrollo e innovación",
+ "descripcionBasesReguladoras": "Plan estratégico de subvenciones",
+ "urlBasesReguladoras": "https://economia.gencat.cat/ca/ambits-actuacio/ajuts-subvencions/plans-estrategics/",
+ "sePublicaDiarioOficial": false,
+ "abierto": false,
+ "fechaInicioSolicitud": null,
+ "fechaFinSolicitud": null,
+ "textInicio": "Sense termini de presentació de sol·licitud",
+ "textFin": "Sense termini de presentació de sol·licitud",
+ "ayudaEstado": null,
+ "urlAyudaEstado": null,
+ "fondos": [],
+ "reglamento": null,
+ "objetivos": [],
+ "sectoresProductos": [],
+ "documentos": [
+  {
+   "id": 1560935,
+   "descripcion": "Texto en otra lengua de la convocatoria",
+   "nombreFic": "Resolucio_FPRDSJD_Hospitality_hc.pdf",
+   "long": 293693,
+   "datMod": "2026-11-23",
+   "datPublicacion": "2026-11-23"
+  },
+  {
+   "id": 1560934,
+   "descripcion": "Texto en castellano de la convocatoria",
+   "nombreFic": "Resolució_FPRDSJD_Hospitality_hc.docx",
+   "long": 301687,
+   "datMod": "2026-11-23",
+   "datPublicacion": "2026-11-23"
+  }
+ ],
+ "anuncios": [],
+ "advertencia": "(omitido en fixture)"
+}

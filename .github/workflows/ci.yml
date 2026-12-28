@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: funding
+          POSTGRES_PASSWORD: funding
+          POSTGRES_DB: funding_radar
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U funding" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      FR_DATABASE_URL: postgresql+psycopg://funding:funding@localhost:5432/funding_radar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dashboard,llm,dev]"
+      - run: ruff check src tests dashboard
+      - run: pytest -q
+      - name: Migraciones (upgrade, coherencia con modelos, downgrade)
+        run: |
+          alembic upgrade head
+          alembic check
+          alembic downgrade base
+      - run: docker build -t funding-radar:ci .

@@ -1,0 +1,87 @@
+# Parámetros del Opportunity Scorer (0-100). Los pesos se normalizan automáticamente.
+budget:
+  # Presupuesto INDIVIDUAL ANUAL para nuestra empresa (no el total de convocatoria/consorcio).
+  preferred_min_eur: 10000
+  preferred_max_eur: 100000
+  exceptional_max_eur: 150000
+  low_priority_above_eur: 200000
+  low_priority_score_cap: 40          # tope de puntuación si supera low_priority_above_eur
+  # Para estimar la parte individual en proyectos colaborativos cuando sólo hay presupuesto por proyecto:
+  default_consortium_size: 6
+  default_duration_months: 12
+
+weights:
+  budget_fit: 25
+  funding_type: 15
+  tech_fit: 20
+  participation: 10
+  admin_complexity: 10
+  eligibility: 10
+  timing: 10
+
+funding_type_scores:
+  grant: 1.0
+  prize: 0.9
+  contract: 0.7
+  in_kind: 0.5
+  mixed: 0.6
+  loan: 0.3
+  guarantee: 0.2
+  tax_incentive: 0.4
+  equity: 0.2
+  unknown: 0.4
+
+category_bonus:          # puntos extra (pueden ser negativos)
+  cascade_fstp: 4
+  paid_pilot: 4
+  tech_challenge: 2
+  innovative_procurement: 2
+  tender: -5
+  loan_programme: -3
+
+participation_scores:
+  individual: 1.0
+  consortium_optional: 0.75
+  consortium_required: 0.3
+  unknown: 0.5
+
+complexity_scores:
+  low: 1.0
+  medium: 0.6
+  high: 0.2
+  unknown: 0.5
+
+eligibility_scores:
+  eligible: 1.0
+  likely: 0.8
+  uncertain: 0.5
+  not_eligible: 0.0
+not_eligible_score_cap: 15
+
+timing:
+  ideal_min_days: 21
+  ideal_max_days: 120
+  rolling_score: 0.8
+  unknown_score: 0.5
+
+gates:
+  # Sin encaje tecnológico claro una oportunidad no puede ser prioritaria
+  tech_fit_min: 0.3
+  low_tech_fit_score_cap: 55
+  # Con datos clave muy incompletos, la prioridad máxima es "medium" hasta revisar las bases
+  min_confidence_for_high: 0.45
+
+priority_thresholds:
+  high: 70
+  medium: 45
+
+# Carga de trabajo orientativa (días-persona) según complejidad administrativa; se muestra en la ficha
+effort_days:
+  low: "2-5"
+  medium: "5-15"
+  high: "15-40"
+  unknown: "?"
+
+feedback:
+  max_adjustment_points: 10   # impacto máximo del aprendizaje por feedback
+  learning_rate: 1.0

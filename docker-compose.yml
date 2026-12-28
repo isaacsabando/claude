@@ -1,0 +1,70 @@
+# Funding Radar – despliegue completo: PostgreSQL + API + planificador + dashboard.
+#   cp .env.example .env   (completar credenciales)
+#   docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-funding}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:-funding_radar}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-funding} -d ${POSTGRES_DB:-funding_radar}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: .
+    command: ["api"]
+    env_file: .env
+    environment:
+      FR_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-funding}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-funding_radar}
+    volumes:
+      - radardata:/data
+      - ./config:/app/config:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  worker:
+    build: .
+    command: ["worker"]
+    env_file: .env
+    environment:
+      FR_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-funding}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-funding_radar}
+    volumes:
+      - radardata:/data
+      - ./config:/app/config:ro
+    depends_on:
+      api:
+        condition: service_healthy   # la API aplica las migraciones al arrancar
+    restart: unless-stopped
+
+  dashboard:
+    build: .
+    command: ["dashboard"]
+    env_file: .env
+    environment:
+      FR_API_BASE_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  radardata:

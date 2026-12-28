@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funding-radar"
+version = "0.1.0"
+description = "Vigilancia y priorización de oportunidades de financiación para una pyme tecnológica española"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.1",
+    "pydantic>=2.6",
+    "pydantic-settings>=2.2",
+    "httpx>=0.27",
+    "tenacity>=8.2",
+    "feedparser>=6.0",
+    "beautifulsoup4>=4.12",
+    "pdfplumber>=0.11",
+    "pypdf>=4.0",
+    "rapidfuzz>=3.6",
+    "python-dateutil>=2.9",
+    "pyyaml>=6.0",
+    "apscheduler>=3.10,<4",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.33", "pandas>=2.2"]
+llm = ["anthropic>=0.40", "openai>=1.30"]
+browser = ["playwright>=1.44"]
+dev = ["pytest>=8", "respx>=0.21", "ruff>=0.4"]
+
+[project.scripts]
+funding-radar = "funding_radar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+funding_radar = ["notify/templates/*.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = ["live: pruebas que llaman a las APIs reales (desactivadas por defecto; FR_LIVE_TESTS=1)"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008", "E731"]  # B008: patrón Query()/Depends() de FastAPI; E731: lambdas locales de evidencia

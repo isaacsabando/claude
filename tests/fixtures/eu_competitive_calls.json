@@ -1,0 +1,278 @@
+{
+ "apiVersion": "2.159",
+ "terms": "***",
+ "responseTime": 19,
+ "totalResults": 185,
+ "pageNumber": 1,
+ "pageSize": 2,
+ "sort": "[sortStatus:ASC]",
+ "groupByField": "sortStatus",
+ "queryLanguage": {
+  "language": "en",
+  "probability": 0.0
+ },
+ "bestBets": [],
+ "results": [
+  {
+   "apiVersion": "2.159",
+   "reference": "13882COMPETITIVE_CALLen",
+   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46786367",
+   "contentType": "text/plain",
+   "language": "en",
+   "databaseLabel": "SEDIA",
+   "database": "SEDIA",
+   "summary": "Enhancing the Cybersecurity Capabilities of the Domestic SME Sector (SSNS-NCC-HU-FSTP-2026)",
+   "weight": 0.0,
+   "groupById": "1",
+   "accessRestriction": false,
+   "checksum": "4CD0CB7B8DBDC93F0F8F05608D631F33A0AB1C79E4FE52AB6AB76B8180167130",
+   "metadata": {
+    "es_SortDate": [
+     "2026-03-24T00:00:00.000+0000"
+    ],
+    "beneficiaryAdministration": [
+     "<p><strong>HOW TO SUBMIT A GRANT APPLICATION?</strong></p><ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Complete and submit your application using the online application form. Log in at https://www.palyazat.gov.hu via the \"Single sign-on Interface Login\" button to access the e-Government (EPTK) system.</li></ol><p>A user manual illustrating the use of the Unified Institutional System Interface is available at <a href=\"https://help.fair.gov.hu/node/427\" rel=\"noopener noreferrer\" target=\"_blank\">https://help.fair.gov.hu/node/427</a>.</p><p><strong>HOW ARE SUBMITTED GRANT APPLICATIONS EVALUATED? </strong></p><ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>continuously check the eligibility of applications received in each phase according to the eligibility criteria specified in the call.</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>submit eligible applications for content evaluation on an ongoing basis.</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>make grant decision in each phase in order of the scores achieved during the evaluation.</li></ol><p>Applicants are advised to monitor announcements and system messages. Notifications about budget monitoring are sent only to businesses that have started completing their grant application.</p><p>Details are included in the call for proposals entitled Enhancing the Cybersecurity Capabilities of the Domestic SME "
+    ],
+    "sortStatus": [
+     "1"
+    ],
+    "description": [
+     "<p><strong>WHO CAN SUBMIT A GRANT APPLICATION?</strong></p><p>Micro, small and medium-sized enterprises may submit grant applications for the call if they:</p><ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>have at least three closed financial years (each supported by financial statements and covering full 365-day period of operation as a pre-company is not included);</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>operate in the sectors listed in Annexes 2 or 3 of the Cybersecurity Act</li></ol><p><strong>WHAT ACTIVITIES ARE ELIGIBLE FOR SUPPORT?</strong></p><ol><li data-list=\"ordered\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Acquisition of new equipment and intangible assets resulting in the enhancement of cyber resilience</li><li data-list=\"bullet\" class=\"ql-indent-1\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Centralised endpoint protection solutions (traditional antivirus);</li><li data-list=\"bullet\" class=\"ql-indent-1\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Advanced endpoint protection and incident detection solutions (EDR/XDR);</li><li data-list=\"bullet\" class=\"ql-indent-1\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Perimeter protection solutions (firewall, Web Application Firewall, proxy, VPN gateway);</li><li data-list=\"bullet\" class=\"ql-indent-1\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Network traffic monitoring and intrusion detection solutions (WAF, IDS/IPS"
+    ],
+    "language": [
+     "en"
+    ],
+    "title": [
+     "Deploying The Network of National Coordination Centres with Member States"
+    ],
+    "type": [
+     "8"
+    ],
+    "esST_checksum": [
+     "4CD0CB7B8DBDC93F0F8F05608D631F33A0AB1C79E4FE52AB6AB76B8180167130"
+    ],
+    "duration": [
+     "WHEN IS THE CALL FOR PROPOSALS AVAILABLE?\nThe call for proposals with the code number SSNS-NCC-HU-FSTP-2026 entitled “Enhancing the Cybersecurity Capabilities of the Domestic SME Sector” was published on 2026.03.24 on the official website of NCC-HU and on the website https://www.palyazat.gov.hu.\n\nWHEN CAN THE GRANT APPLICATION BE SUBMITTED?\nGrant applications may be submitted electronically via the application system between 9:00 (CEST) on 8 April 2026 to 23:59 (CEST) on 28 May 2026"
+    ],
+    "destinationDetails": [
+     "<p><strong>HOW TO SUBMIT A GRANT APPLICATION?</strong></p><ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Complete and submit your application using the online application form. Log in at https://www.palyazat.gov.hu via the \"Single sign-on Interface Login\" button to access the e-Government (EPTK) system.</li></ol><p>A user manual illustrating the use of the Unified Institutional System Interface is available at <a href=\"https://help.fair.gov.hu/node/427\" rel=\"noopener noreferrer\" target=\"_blank\">https://help.fair.gov.hu/node/427</a>.</p><p><strong>HOW ARE SUBMITTED GRANT APPLICATIONS EVALUATED? </strong></p><ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>continuously check the eligibility of applications received in each phase according to the eligibility criteria specified in the call.</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>submit eligible applications for content evaluation on an ongoing basis.</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>make grant decision in each phase in order of the scores achieved during the evaluation.</li></ol><p>Applicants are advised to monitor announcements and system messages. Notifications about budget monitoring are sent only to businesses that have started completing their grant application.</p><p>Details are included in the call for proposals entitled Enhancing the Cybersecurity Capabilities of the Domestic SME "
+    ],
+    "esST_FileName": [
+     "file.txt"
+    ],
+    "ccm2Id": [
+     "46786367"
+    ],
+    "callccm2Id": [
+     "13882"
+    ],
+    "DATASOURCE": [
+     "SEDIA"
+    ],
+    "REFERENCE": [
+     "13882COMPETITIVE_CALLen"
+    ],
+    "projectAcronym": [
+     "NCC-HU"
+    ],
+    "callTitle": [
+     "Enhancing the Cybersecurity Capabilities of the Domestic SME Sector (SSNS-NCC-HU-FSTP-2026)"
+    ],
+    "frameworkProgramme": [
+     "43152860"
+    ],
+    "budget": [
+     "2000000"
+    ],
+    "identifier": [
+     "DIGITAL-ECCC-2024-DEPLOY-NCC-06-MS-COORDINATION"
+    ],
+    "furtherInformation": [
+     "<p>The purpose of this call for proposals is to enhance the cybersecurity resilience and risk management capabilities of the domestic SME sector, thereby contributing to the objectives of the European Cybersecurity Industrial, Technology and Research Competence Centre (hereinafter: ECCC) as set out in the Digital Europe Cybersecurity 2025-2027 Work Programme.</p><p><strong><u>Under this call for proposals:</u></strong></p><ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Micro, small and medium-sized enterprises (SMEs) may submit grant applications without territorial restrictions;</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Applications must comply with the limitations specified in the call;</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Eligible applicants are those operating in the sectors listed in Annexes 2 or 3 of <a href=\"https://njt.hu/jogszabaly/2024-69-00-00\" rel=\"noopener noreferrer\" target=\"_blank\">Act LXIX of 2024 </a>on Cyber Security in Hungary.</li></ol><p><strong><u>Call for proposals</u></strong></p><ol><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Managing authority: NCC-HU;</li><li data-list=\"bullet\"><span class=\"ql-ui\" contenteditable=\"false\"></span>Funding source: Digital Europe Programme and the Hungarian State budget, through NCC-HU call for proposals DIGITAL-ECCC-2024-DEPLOY-NCC-06;</li><li data-list=\"bullet\"><span class=\"ql-ui\" con"
+    ],
+    "caName": [
+     "Enhancing the Cybersecurity Capabilities of the Domestic SME Sector (SSNS-NCC-HU-FSTP-2026)"
+    ],
+    "es_ContentType": [
+     "text/plain"
+    ],
+    "esDA_FirstIngestDate": [
+     "2026-05-08T08:59:38.614+0200"
+    ],
+    "programmePeriod": [
+     "2021 - 2027"
+    ],
+    "deadlineDate": [
+     "2026-06-28T22:59:00.000+0000"
+    ],
+    "esDA_IngestDate": [
+     "2026-05-24T20:40:05.708+0200"
+    ],
+    "closingDate": [
+     "2026-05-24T00:00:00Z"
+    ],
+    "url": [
+     "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46786367"
+    ],
+    "es_Combine": [
+     "1"
+    ],
+    "esST_URL": [
+     "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46786367"
+    ],
+    "esDA_QueueDate": [
+     "2026-05-24T20:40:05.694+0200"
+    ],
+    "projectName": [
+     "National Coordination Centre - Hungary"
+    ],
+    "projectId": [
+     "101194933"
+    ],
+    "startDate": [
+     "2026-03-24T00:00:00.000+0000"
+    ],
+    "deadlineModel": [
+     "single-stage"
+    ],
+    "status": [
+     "31094502"
+    ]
+   },
+   "enrichedMetadata": {},
+   "children": [],
+   "highlightedFragments": [],
+   "citation": "Deploying The Network of National Coordination Centres with Member States. Available at: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46786367"
+  },
+  {
+   "apiVersion": "2.159",
+   "reference": "12902COMPETITIVE_CALLen",
+   "url": "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46813062",
+   "contentType": "text/plain",
+   "language": "en",
+   "databaseLabel": "SEDIA",
+   "database": "SEDIA",
+   "summary": "Phortify Internship (Traineeship) Grants - Pilot Call",
+   "weight": 0.0,
+   "groupById": "1",
+   "accessRestriction": false,
+   "checksum": "04804463E5264436E5DE23CAE27EC5CF4DD548A7D5529BBD9FAC0B100977D59B",
+   "metadata": {
+    "es_SortDate": [
+     "2026-02-04T00:00:00.000+0000"
+    ],
+    "beneficiaryAdministration": [
+     "<p><strong><u>Phortify Internship (Traineeship) Grants</u></strong></p><p>Under this call, Phortify internships refer to short-term, practice-oriented placements, as foreseen in the Phortify Grant Agreement. They are learning-based activities and do not constitute employment.</p><p>The Phortify Internship Grants support both students enrolled in Phortify Master’s Degree Programmes and students who are not enrolled in a Phortify Master’s programme, provided that the internship is Phortify-labelled, aligned with the objectives of the Phortify project, and carried out in accordance with the Phortify Grant Agreement.</p><p><strong>Participating partners:</strong></p><p><strong>Activer Fiber Systems (AFS):</strong></p><p>- <a href=\"https://www.afs-jena.de/careers/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.afs-jena.de/</a></p><p><strong>ICFO - The Institute of Photonic Sciences:</strong></p><p>- <a href=\"https://www.icfo.eu/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.icfo.eu/</a></p><p><strong><em>Eindhoven University of Technology (TU/e):</em></strong></p><p><em>- </em><a href=\"https://www.tue.nl/en/education/graduate-school/master-applied-physics/?utm_source=google&utm_medium=cpc&amp;campaignid=19975994318&amp;adgroupid=144907281061&amp;gad_source=1&amp;gad_campaignid=19975994318&amp;gbraid=0AAAAACzJ235XLtLKXGAxfPNYVWgGCo5hS&amp;gclid=Cj0KCQiA1czLBhDhARIsAIEc7uj60MigBQCj3GnI5duBuU67Ydd6xbC6jXf7R4qujFx0m-ajn0UXwCcaAtHqEALw_wcB\" rel=\"noopener noreferrer\" ta"
+    ],
+    "sortStatus": [
+     "1"
+    ],
+    "description": [
+     "<p><strong>About Phortify</strong></p><p>Phortify - Photonics Education Network for Next-Gen Innovation and Digital Skills Excellence for Industry and Society - is dedicated to the Enhancement and Harmonisation of Photonics education and training across Europe. Phortify offers a two-year European Master’s in Photonics Engineering, combining advanced coursework, hands-on laboratory training, and cutting-edge digital skills development, structured mobility windows and industry placements. Students who complete the Phortify track receive an official Phortify Certificate in addition to their Master’s degree. Students can enrol in a Phortify-related master programme at any of the 7 participating universities. In addition, Phortify provides stand-alone modules with harmonised standards for quality assurance and certification, offering high flexibility and mobility for both students and industry professionals. Finally, Phortify organises mentoring programmes for women postdocs and early PIs as well as one-day immersive experience events for prospective students, providing a unique opportunity to explore photonics and its applications.</p><p><strong>About the Phortify Funding Framework</strong></p><p>Phortify’s Funding Framework aims to widen participation in photonics by supporting students and staff who are traditionally underrepresented in STEM. This includes women and gender minorities, students from low-income or socio-economically disadvantaged backgrounds, first-generation uni"
+    ],
+    "language": [
+     "en"
+    ],
+    "title": [
+     "Specialised Education Programmes in Key Capacity Areas"
+    ],
+    "type": [
+     "8"
+    ],
+    "esST_checksum": [
+     "04804463E5264436E5DE23CAE27EC5CF4DD548A7D5529BBD9FAC0B100977D59B"
+    ],
+    "duration": [],
+    "destinationDetails": [
+     "<p><strong><u>Phortify Internship (Traineeship) Grants</u></strong></p><p>Under this call, Phortify internships refer to short-term, practice-oriented placements, as foreseen in the Phortify Grant Agreement. They are learning-based activities and do not constitute employment.</p><p>The Phortify Internship Grants support both students enrolled in Phortify Master’s Degree Programmes and students who are not enrolled in a Phortify Master’s programme, provided that the internship is Phortify-labelled, aligned with the objectives of the Phortify project, and carried out in accordance with the Phortify Grant Agreement.</p><p><strong>Participating partners:</strong></p><p><strong>Activer Fiber Systems (AFS):</strong></p><p>- <a href=\"https://www.afs-jena.de/careers/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.afs-jena.de/</a></p><p><strong>ICFO - The Institute of Photonic Sciences:</strong></p><p>- <a href=\"https://www.icfo.eu/\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.icfo.eu/</a></p><p><strong><em>Eindhoven University of Technology (TU/e):</em></strong></p><p><em>- </em><a href=\"https://www.tue.nl/en/education/graduate-school/master-applied-physics/?utm_source=google&utm_medium=cpc&amp;campaignid=19975994318&amp;adgroupid=144907281061&amp;gad_source=1&amp;gad_campaignid=19975994318&amp;gbraid=0AAAAACzJ235XLtLKXGAxfPNYVWgGCo5hS&amp;gclid=Cj0KCQiA1czLBhDhARIsAIEc7uj60MigBQCj3GnI5duBuU67Ydd6xbC6jXf7R4qujFx0m-ajn0UXwCcaAtHqEALw_wcB\" rel=\"noopener noreferrer\" ta"
+    ],
+    "esST_FileName": [
+     "file.txt"
+    ],
+    "ccm2Id": [
+     "46813062"
+    ],
+    "callccm2Id": [
+     "12902"
+    ],
+    "DATASOURCE": [
+     "SEDIA"
+    ],
+    "REFERENCE": [
+     "12902COMPETITIVE_CALLen"
+    ],
+    "projectAcronym": [
+     "PHORTIFY"
+    ],
+    "callTitle": [
+     "Phortify Internship (Traineeship) Grants - Pilot Call"
+    ],
+    "frameworkProgramme": [
+     "43152860"
+    ],
+    "budget": [
+     "91800"
+    ],
+    "identifier": [
+     "DIGITAL-2024-ADVANCED-DIGITAL-07-KEYCAPACITY"
+    ],
+    "furtherInformation": [
+     "<p><strong><u>Disclaimer:</u></strong></p><p>This call (as well as the financial support provided through it) is NOT an EU action. This call is launched solely by Phortify. The financial support to the selected successful applicants will be provided directly by Phortify in its own name and under its own responsibility. Phortify’s responsibility includes the preparation and drafting of this call as well as the selection of successful applicants who will receive the said financial support. The publication of this call in the EU Funding & Tenders Portal is made solely for information purposes with the aim of increasing the visibility of this call to the general public, including to potential applicants (i.e. students). The said publication shall not be construed as direct or indirect approval of the content and conditions of this call by the relevant EU authorities or as any form of waiver from the above-described responsibility of Phortify.</p>"
+    ],
+    "caName": [
+     "Phortify Internship (Traineeship) Grants - Pilot Call"
+    ],
+    "es_ContentType": [
+     "text/plain"
+    ],
+    "esDA_FirstIngestDate": [
+     "2026-02-04T11:21:23.731+0100"
+    ],
+    "programmePeriod": [
+     "2021 - 2027"
+    ],
+    "deadlineDate": [
+     "2027-02-03T23:59:00.000+0000"
+    ],
+    "esDA_IngestDate": [
+     "2026-05-19T14:05:37.968+0200"
+    ],
+    "closingDate": [
+     "2026-05-19T00:00:00Z"
+    ],
+    "url": [
+     "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46813062"
+    ],
+    "es_Combine": [
+     "1"
+    ],
+    "esST_URL": [
+     "https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46813062"
+    ],
+    "esDA_QueueDate": [
+     "2026-05-19T14:05:37.954+0200"
+    ],
+    "projectName": [
+     "PHOtonics education netwoRk for nexT-gen Innovation and  digital skills excellence For industrY and society"
+    ],
+    "projectId": [
+     "101226191"
+    ],
+    "startDate": [
+     "2026-02-04T00:00:00.000+0000"
+    ],
+    "deadlineModel": [
+     "single-stage"
+    ],
+    "status": [
+     "31094502"
+    ]
+   },
+   "enrichedMetadata": {},
+   "children": [],
+   "highlightedFragments": [],
+   "citation": "Specialised Education Programmes in Key Capacity Areas. Available at: https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities/competitive-calls-cs/46813062"
+  }
+ ],
+ "warnings": []
+}
