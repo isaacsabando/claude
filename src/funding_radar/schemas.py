@@ -278,3 +278,30 @@ class SourceIn(BaseModel):
     status: str = Field("candidate", pattern="^(active|candidate|paused|rejected|error)$")
     terms_url: str | None = None
     notes: str | None = None
+
+
+class ClientIn(BaseModel):
+    """Perfil de un cliente. Sólo los datos necesarios para valorar el encaje: no hace falta CIF ni contacto."""
+
+    key: str = Field(pattern=r"^[a-z0-9_\-]{2,64}$", description="Identificador corto, p.ej. 'talleres-perez'")
+    name: str = Field(min_length=1, max_length=255)
+    active: bool = True
+    region_nuts2: str = Field(pattern=r"^ES[0-9]{2}$", description="Comunidad autónoma (NUTS2), p.ej. ES13 Cantabria")
+    region_name: str | None = None
+    province_nuts3: str | None = Field(None, pattern=r"^ES[0-9]{3}$")
+    additional_regions_nuts2: list[str] = Field(default_factory=list)
+    employees: int | None = Field(None, ge=0)
+    annual_turnover_eur: float | None = Field(None, ge=0)
+    sme_category: str = Field("small", pattern="^(micro|small|medium|large)$")
+    is_startup: bool = False
+    is_self_employed: bool = False
+    founded_year: int | None = Field(None, ge=1800, le=2100)
+    sector: str | None = Field(None, max_length=255, description="Actividad principal en palabras")
+    keywords: list[str] = Field(default_factory=list, description="Temas de interés: digitalización, eficiencia energética...")
+    excluded: list[str] = Field(default_factory=list, description="Temas que no le interesan")
+    notes: str | None = Field(None, max_length=4000)
+
+    @field_validator("keywords", "excluded", "additional_regions_nuts2")
+    @classmethod
+    def _clean(cls, v: list[str]) -> list[str]:
+        return [x.strip() for x in v if x and x.strip()]

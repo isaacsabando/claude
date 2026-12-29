@@ -38,6 +38,7 @@ def job_crawl() -> None:
 
 def job_rescore() -> None:
     _run("rescore")
+    _run("match-clients")  # quita las que han cerrado y recoge cambios de configuración
 
 
 def job_deadlines() -> None:

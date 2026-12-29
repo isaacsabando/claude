@@ -69,3 +69,25 @@ Volumen `radardata` (`/data/evidence`): evidencias documentales.
 2. Implementar `Connector` en `src/funding_radar/connectors/` y registrarlo en `registry.py`.
 3. Guardar respuestas reales en `tests/fixtures/` y escribir pruebas de normalización.
 4. Añadir la fuente a `config/sources.yaml` (`status: candidate`) y activarla desde el dashboard o la API.
+
+## Clientes: a qué ayudas puede optar cada uno
+
+En el panel, pestaña **Clientes**, se da de alta cada cliente con su comunidad autónoma, tamaño, actividad y temas de
+interés. Al guardar, Funding Radar cruza su perfil con todas las convocatorias vigentes y muestra las que encajan,
+con los requisitos que conviene revisar y un CSV descargable.
+
+- Los perfiles se guardan en la base de datos (tablas `client_profiles` y `client_matches`), nunca en `config/`:
+  el repositorio es público y no debe contener datos de clientes. Sólo se piden datos de encaje, no CIF ni contacto.
+- El encaje se recalcula solo tras cada rastreo y cada madrugada (`funding-radar match-clients`).
+- Se usan las mismas reglas de elegibilidad y puntuación que para la empresa, con los datos del cliente. El feedback
+  de la empresa no se aplica a los clientes.
+- Sólo aparecen ayudas de las fuentes activas (Estado, Cantabria, Asturias y UE). Para clientes de otras comunidades
+  hay que añadir una fuente BDNS con sus órganos (como `bdns_cantabria` en `config/sources.yaml`).
+- API: `PUT /clients/{clave}`, `GET /clients`, `GET /clients/{clave}/matches`, `POST /clients/{clave}/rematch`,
+  `DELETE /clients/{clave}`.
+
+### Sobre PYDE (pyde.es)
+
+No se integra como fuente: su localizador de ayudas está en el área privada, sus datos proceden de la BDNS (que
+Funding Radar ya consulta directamente) y su aviso legal prohíbe ceder credenciales y reutilizar sus contenidos con
+fines comerciales. Sigue siendo útil como herramienta complementaria para cada cliente, con su Oficina Acelera Pyme.

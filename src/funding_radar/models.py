@@ -219,3 +219,37 @@ class AppSetting(Base):
     key: Mapped[str] = mapped_column(String(128), primary_key=True)
     value: Mapped[dict] = mapped_column(JSONType)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ClientProfile(Base):
+    """Perfil de un cliente para saber a qué ayudas puede optar. Se guarda en la base de datos (no en config/),
+    para que los datos de clientes no acaben en el repositorio."""
+
+    __tablename__ = "client_profiles"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(String(64), unique=True)
+    name: Mapped[str] = mapped_column(String(255))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    profile: Mapped[dict] = mapped_column(JSONType, default=dict)  # campos de ClientIn (región, tamaño, sectores...)
+    notes: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    matched_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ClientMatch(Base):
+    """Resultado de cruzar una convocatoria vigente con el perfil de un cliente."""
+
+    __tablename__ = "client_matches"
+    __table_args__ = (UniqueConstraint("client_id", "call_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    client_id: Mapped[int] = mapped_column(ForeignKey("client_profiles.id", ondelete="CASCADE"), index=True)
+    call_id: Mapped[int] = mapped_column(ForeignKey("calls.id", ondelete="CASCADE"), index=True)
+    score: Mapped[float] = mapped_column(Float)
+    priority: Mapped[str] = mapped_column(String(8))
+    eligibility_verdict: Mapped[str] = mapped_column(String(16))
+    eligibility: Mapped[dict] = mapped_column(JSONType)
+    recommendation: Mapped[str | None] = mapped_column(Text)
+    computed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

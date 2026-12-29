@@ -1,19 +1,29 @@
 """API REST de Funding Radar (FastAPI). Documentación interactiva en /docs."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
+from funding_radar.clients.matcher import match_client
 from funding_radar.config_loader import load_config, save_override
 from funding_radar.crawler.runner import Pipeline
 from funding_radar.db import get_session
 from funding_radar.feedback.engine import record_feedback
-from funding_radar.models import Call, CallVersion, CrawlRun, Feedback, PreferenceWeight, Source
-from funding_radar.schemas import FeedbackIn, SourceIn
+from funding_radar.models import (
+    Call,
+    CallVersion,
+    ClientMatch,
+    ClientProfile,
+    CrawlRun,
+    Feedback,
+    PreferenceWeight,
+    Source,
+)
+from funding_radar.schemas import ClientIn, FeedbackIn, SourceIn
 from funding_radar.settings import get_settings
 
 app = FastAPI(title="Funding Radar API", version="0.1.0",
@@ -228,3 +238,72 @@ def stats(db: DB) -> dict:
                                      .group_by(col)).all())
     return {"by_status": by(Call.status), "by_priority": by(Call.priority), "by_funding_type": by(Call.funding_type),
             "by_category": by(Call.category), "total": db.execute(select(func.count(Call.id))).scalar_one()}
+
+
+# --------------------------------------------------------------------------------------- clientes
+def _client_out(c: ClientProfile, n_matches: int | None = None) -> dict:
+    return {**(c.profile or {}), "key": c.key, "name": c.name, "active": c.active, "notes": c.notes,
+            "matched_at": c.matched_at, "updated_at": c.updated_at, "matches": n_matches}
+
+
+def _get_client(db: Session, key: str) -> ClientProfile:
+    c = db.execute(select(ClientProfile).where(ClientProfile.key == key)).scalar_one_or_none()
+    if c is None:
+        raise HTTPException(404, "Cliente no encontrado")
+    return c
+
+
+@app.get("/clients", dependencies=deps)
+def list_clients(db: DB) -> list[dict]:
+    counts = dict(db.execute(select(ClientMatch.client_id, func.count()).where(ClientMatch.eligibility_verdict != "not_eligible")
+                             .group_by(ClientMatch.client_id)).all())
+    return [_client_out(c, counts.get(c.id, 0))
+            for c in db.execute(select(ClientProfile).order_by(ClientProfile.name)).scalars()]
+
+
+@app.put("/clients/{key}", dependencies=deps)
+def upsert_client(key: str, body: ClientIn, db: DB) -> dict:
+    """Crea o actualiza un cliente y recalcula a qué ayudas vigentes puede optar."""
+    if body.key != key:
+        raise HTTPException(422, "La clave de la URL y la del cuerpo no coinciden")
+    c = db.execute(select(ClientProfile).where(ClientProfile.key == key)).scalar_one_or_none()
+    if c is None:
+        c = ClientProfile(key=key, name=body.name)
+        db.add(c)
+    c.name, c.active, c.notes = body.name, body.active, body.notes
+    c.profile = body.model_dump(mode="json", exclude={"key", "name", "active", "notes"})
+    c.updated_at = datetime.now(UTC)
+    db.flush()
+    n = match_client(db, c) if c.active else 0
+    return _client_out(c, n)
+
+
+@app.delete("/clients/{key}", dependencies=deps)
+def delete_client(key: str, db: DB) -> dict:
+    db.delete(_get_client(db, key))
+    return {"deleted": key}
+
+
+@app.get("/clients/{key}/matches", dependencies=deps)
+def client_matches(key: str, db: DB, min_score: float = 0, include_not_eligible: bool = False,
+                   limit: int = Query(200, le=1000)) -> dict:
+    c = _get_client(db, key)
+    stmt = (select(ClientMatch, Call).join(Call, Call.id == ClientMatch.call_id)
+            .where(ClientMatch.client_id == c.id, ClientMatch.score >= min_score))
+    if not include_not_eligible:
+        stmt = stmt.where(ClientMatch.eligibility_verdict != "not_eligible")
+    rows = db.execute(stmt.order_by(ClientMatch.score.desc()).limit(limit)).all()
+    items = []
+    for m, call in rows:
+        summ = call_summary(call)
+        summ.update({"score": m.score, "priority": m.priority, "eligibility": m.eligibility_verdict,
+                     "recommendation": m.recommendation,
+                     "checks": [ch for ch in (m.eligibility or {}).get("checks", []) if ch.get("result") != "pass"]})
+        items.append(summ)
+    return {"client": _client_out(c), "total": len(items), "items": items}
+
+
+@app.post("/clients/{key}/rematch", dependencies=deps)
+def rematch_client(key: str, db: DB) -> dict:
+    c = _get_client(db, key)
+    return _client_out(c, match_client(db, c))

@@ -118,7 +118,8 @@ if organism:
 if use_dates and d_from:
     params["deadline_from"], params["deadline_to"] = d_from.isoformat(), d_to.isoformat()
 
-tab_opps, tab_sources, tab_runs, tab_cfg = st.tabs(["Oportunidades", "Fuentes", "Ejecuciones", "Configuración"])
+tab_opps, tab_clients, tab_sources, tab_runs, tab_cfg = st.tabs(
+    ["Oportunidades", "Clientes", "Fuentes", "Ejecuciones", "Configuración"])
 
 # --------------------------------------------------------------------------------------- oportunidades
 with tab_opps:
@@ -254,6 +255,96 @@ with tab_opps:
             if d["feedback"]:
                 st.caption("Decisiones previas: " + "; ".join(f"{f['decision']} ({f['created_at'][:10]})" for f in d["feedback"]))
             st.caption("Funding Radar no envía solicitudes ni documentación: la presentación es siempre manual.")
+
+# --------------------------------------------------------------------------------------- clientes
+REGIONS = {"ES11": "Galicia", "ES12": "Principado de Asturias", "ES13": "Cantabria", "ES21": "País Vasco",
+           "ES22": "Navarra", "ES23": "La Rioja", "ES24": "Aragón", "ES30": "Comunidad de Madrid",
+           "ES41": "Castilla y León", "ES42": "Castilla-La Mancha", "ES43": "Extremadura", "ES51": "Cataluña",
+           "ES52": "Comunitat Valenciana", "ES53": "Illes Balears", "ES61": "Andalucía", "ES62": "Región de Murcia",
+           "ES63": "Ceuta", "ES64": "Melilla", "ES70": "Canarias"}
+SIZE_LABEL = {"micro": "Micro (<10)", "small": "Pequeña (<50)", "medium": "Mediana (<250)", "large": "Grande"}
+ELIG_LABEL = {"eligible": "✅ Elegible", "likely": "🟢 Probable", "uncertain": "🟡 A confirmar",
+              "not_eligible": "⛔ No elegible"}
+
+
+def _split(text: str) -> list[str]:
+    return [x.strip() for x in (text or "").replace("\n", ",").split(",") if x.strip()]
+
+
+with tab_clients:
+    st.markdown("Ayudas **vigentes** a las que puede optar cada cliente, valoradas con su región, tamaño y temas "
+                "de interés. Los perfiles se guardan en la base de datos de Funding Radar, no en el repositorio.")
+    st.caption("Sólo se buscan ayudas de las fuentes activas (Estado, Cantabria, Asturias y UE). Para clientes de "
+               "otras comunidades, sus ayudas autonómicas no aparecerán hasta añadir esa fuente.")
+    clients = api("GET", "/clients") or []
+    keys = [c["key"] for c in clients]
+    label = {c["key"]: f"{c['name']} ({c['matches'] or 0} ayudas)" for c in clients}
+    choice = st.selectbox("Cliente", ["__new__"] + keys, format_func=lambda k: "➕ Nuevo cliente" if k == "__new__" else label[k])
+    cur = next((c for c in clients if c["key"] == choice), {})
+    with st.expander("Datos del cliente", expanded=choice == "__new__"):
+        with st.form(f"client-{choice}"):
+            c1, c2 = st.columns(2)
+            name = c1.text_input("Nombre", cur.get("name", ""))
+            key = c2.text_input("Identificador (minúsculas, sin espacios)", cur.get("key", ""), disabled=bool(cur),
+                                help="p.ej. talleres-perez")
+            c1, c2, c3 = st.columns(3)
+            reg = c1.selectbox("Comunidad autónoma", list(REGIONS), format_func=REGIONS.get,
+                               index=list(REGIONS).index(cur.get("region_nuts2", "ES13")))
+            size = c2.selectbox("Tamaño", list(SIZE_LABEL), format_func=SIZE_LABEL.get,
+                                index=list(SIZE_LABEL).index(cur.get("sme_category", "small")))
+            emp = c3.number_input("Empleados", min_value=0, value=int(cur.get("employees") or 0))
+            extra = st.multiselect("Otras comunidades donde tiene centro de trabajo", list(REGIONS), format_func=REGIONS.get,
+                                   default=cur.get("additional_regions_nuts2", []))
+            sector = st.text_input("Actividad principal", cur.get("sector") or "", help="p.ej. fabricación de maquinaria")
+            kw = st.text_area("Temas de interés (separados por comas)", ", ".join(cur.get("keywords", [])),
+                              help="p.ej. digitalización, eficiencia energética, contratación, internacionalización")
+            exc = st.text_input("Temas que no le interesan (separados por comas)", ", ".join(cur.get("excluded", [])))
+            c1, c2, c3 = st.columns(3)
+            startup = c1.checkbox("Startup / empresa emergente", cur.get("is_startup", False))
+            autonomo = c2.checkbox("Autónomo", cur.get("is_self_employed", False))
+            active = c3.checkbox("Activo", cur.get("active", True))
+            founded = st.number_input("Año de constitución (0 = desconocido)", min_value=0, max_value=2100,
+                                      value=int(cur.get("founded_year") or 0))
+            notes = st.text_area("Notas internas", cur.get("notes") or "")
+            if st.form_submit_button("Guardar y buscar ayudas"):
+                k = (cur.get("key") or key).strip().lower()
+                body = {"key": k, "name": name, "active": active, "region_nuts2": reg, "region_name": REGIONS[reg],
+                        "additional_regions_nuts2": [r for r in extra if r != reg], "employees": emp or None,
+                        "sme_category": size, "is_startup": startup, "is_self_employed": autonomo,
+                        "founded_year": founded or None, "sector": sector or None, "keywords": _split(kw),
+                        "excluded": _split(exc), "notes": notes or None}
+                res = api("PUT", f"/clients/{k}", json=body)
+                if res:
+                    st.success(f"Guardado: {res['matches']} convocatorias vigentes evaluadas con encaje.")
+                    st.rerun()
+        if cur and st.button("Eliminar cliente", type="secondary"):
+            api("DELETE", f"/clients/{choice}")
+            st.rerun()
+    if cur:
+        c1, c2 = st.columns([3, 1])
+        show_ne = c2.checkbox("Incluir no elegibles", False)
+        if c2.button("Recalcular"):
+            api("POST", f"/clients/{choice}/rematch")
+            st.rerun()
+        m = api("GET", f"/clients/{choice}/matches", params={"include_not_eligible": show_ne}) or {"items": []}
+        c1.caption(f"Última evaluación: {(cur.get('matched_at') or '—')[:16]}")
+        if not m["items"]:
+            st.info("No hay ayudas vigentes con encaje para este cliente.")
+        else:
+            cdf = pd.DataFrame([{
+                "Punt.": i["score"], "Elegibilidad": ELIG_LABEL.get(i["eligibility"], i["eligibility"]),
+                "Título": i["title"], "Organismo": i["organism"] or "—", "Cierre": i["deadline"],
+                "Modalidad": FT_LABEL.get(i["funding_type"], i["funding_type"]),
+                "A revisar": " · ".join(f"{ch['requirement']}" + (f" ({ch['detail'][:80]})" if ch.get("detail") else "")
+                                         for ch in i["checks"] if ch.get("mandatory", True))[:300] or "—",
+                "Enlace": i["official_url"] or i["source_url"],
+            } for i in m["items"]])
+            st.dataframe(cdf, hide_index=True, use_container_width=True, column_config={
+                "Punt.": st.column_config.ProgressColumn("Punt.", min_value=0, max_value=100, format="%.0f"),
+                "Enlace": st.column_config.LinkColumn("Enlace oficial", display_text="abrir")})
+            st.download_button("Descargar CSV", cdf.to_csv(index=False).encode("utf-8"),
+                               file_name=f"ayudas_{choice}_{date.today().isoformat()}.csv", mime="text/csv")
+            st.caption("Orientativo: confirme siempre los requisitos en las bases oficiales antes de recomendar una ayuda.")
 
 # --------------------------------------------------------------------------------------- fuentes
 with tab_sources:

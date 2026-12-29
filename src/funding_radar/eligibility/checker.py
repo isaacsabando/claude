@@ -48,8 +48,14 @@ def check_eligibility(rec: CallRecord, company: dict, today: date | None = None)
             for x in norm
         )
         only_excluded = all(("no desarrollan" in x or "gran empresa" in x) for x in norm)
+        large = comp.get("sme_category") == "large"
+        if large:  # perfiles de cliente que son gran empresa
+            ok = any("gran empresa" in x or ("empresa" in x and "pyme" not in x) for x in norm)
+            only_excluded = all("no desarrollan" in x or "pyme" in x for x in norm)
         res = CheckResult.PASS if ok else (CheckResult.FAIL if only_excluded else CheckResult.UNKNOWN)
-        checks.append(EligibilityCheck(code="beneficiary_type", requirement="Pyme como beneficiaria admitida",
+        checks.append(EligibilityCheck(code="beneficiary_type",
+                                       requirement="Gran empresa como beneficiaria admitida" if large
+                                       else "Pyme como beneficiaria admitida",
                                        result=res, detail="; ".join(bt.value), evidence=bt.evidence))
     else:
         checks.append(EligibilityCheck(code="beneficiary_type", requirement="Pyme como beneficiaria admitida",

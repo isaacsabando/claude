@@ -39,6 +39,8 @@ def cmd_crawl(a: argparse.Namespace) -> None:
             keys = [src.key for src in Pipeline(s).due_sources(force=a.force)]
         for key in keys:
             run_isolated(["crawl", "--source", key, "--no-notify"] + (["--limit", str(a.limit)] if a.limit else []))
+        if keys:  # convocatorias nuevas o cambiadas: se recalcula también el encaje de los clientes
+            run_isolated(["match-clients"])
         if not a.no_notify:
             with session_scope() as s:
                 print(f"Notificaciones enviadas: {dispatch_pending(s)}")
@@ -69,6 +71,14 @@ def cmd_rescore(_: argparse.Namespace) -> None:
 
     with session_scope() as s:
         print(f"Oportunidades recalculadas: {Pipeline(s).rescore_all()}")
+
+
+def cmd_match_clients(_: argparse.Namespace) -> None:
+    from funding_radar.clients.matcher import match_all_clients
+
+    with session_scope() as s:
+        res = match_all_clients(s)
+        print(json.dumps({"clientes": len(res), "coincidencias": res}, ensure_ascii=False))
 
 
 def cmd_digest(_: argparse.Namespace) -> None:
@@ -123,6 +133,8 @@ def main(argv: list[str] | None = None) -> None:
     c.add_argument("--no-notify", action="store_true")
     c.set_defaults(fn=cmd_crawl)
     sub.add_parser("rescore", help="Recalcula elegibilidad y puntuaciones").set_defaults(fn=cmd_rescore)
+    sub.add_parser("match-clients", help="Recalcula a qué ayudas vigentes puede optar cada cliente"
+                   ).set_defaults(fn=cmd_match_clients)
     sub.add_parser("digest", help="Genera y envía el resumen semanal").set_defaults(fn=cmd_digest)
     sub.add_parser("deadlines", help="Alertas de plazos próximos").set_defaults(fn=cmd_deadlines)
     sub.add_parser("discover", help="Descubre nuevas fuentes candidatas").set_defaults(fn=cmd_discover)
