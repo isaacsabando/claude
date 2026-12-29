@@ -44,6 +44,8 @@ def pipeline(session, settings, tmp_path):
         s.min_interval_s = 0
         if s.key == "bdns":
             s.config = {**s.config, "purpose_ids": [17]}
+        if s.key in ("bdns_cantabria", "bdns_asturias"):  # mismas respuestas simuladas que bdns: se prueban aparte
+            s.status = "paused"
     session.commit()
     return Pipeline(session, client=PoliteClient(settings), evidence=EvidenceStore(tmp_path / "ev"), today=TODAY)
 

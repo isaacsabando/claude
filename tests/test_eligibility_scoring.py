@@ -48,6 +48,13 @@ class TestEligibility:
         assert res.verdict == EligibilityVerdict.NOT_ELIGIBLE
         assert next(c for c in res.checks if c.code == "geography").result == CheckResult.FAIL
 
+    def test_secondary_region_is_to_confirm_not_eligible(self, company):
+        comp = {**company, "company": {**company["company"], "additional_regions_nuts2": ["ES12"]}}
+        res = check_eligibility(make(regions=Fact.verified(["ES12 - PRINCIPADO DE ASTURIAS"], EV)), comp, TODAY)
+        geo = next(c for c in res.checks if c.code == "geography")
+        assert geo.result == CheckResult.UNKNOWN and "sede o centro de trabajo" in geo.detail
+        assert res.verdict != EligibilityVerdict.ELIGIBLE
+
     def test_province_and_national_scope(self, company):
         assert check_eligibility(make(regions=Fact.verified(["ES111 - A Coruña"], EV)), company, TODAY).verdict \
             == EligibilityVerdict.ELIGIBLE

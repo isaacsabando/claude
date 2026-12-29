@@ -80,6 +80,13 @@ def check_eligibility(rec: CallRecord, company: dict, today: date | None = None)
             detail = f"Regiones: {', '.join(regions)}"
             if province_only:
                 detail += " (ámbito provincial: confirmar provincia de la sede)"
+            # Regiones secundarias de interés (p. ej. Asturias): no se dan por elegibles, porque las ayudas
+            # autonómicas suelen exigir sede o centro de trabajo en la comunidad; quedan como "a confirmar".
+            extra = [r for r in (comp.get("additional_regions_nuts2") or []) if r]
+            if not match and any(x.startswith(c) or c.startswith(x) for c in codes for x in extra):
+                res = CheckResult.UNKNOWN
+                detail += (" — región secundaria de interés: suele exigir sede o centro de trabajo en esa "
+                           "comunidad; confirmar antes de solicitar")
             checks.append(EligibilityCheck(code="geography", requirement=f"Ámbito territorial incluye {nuts2}",
                                            result=res, detail=detail, evidence=rec.regions.evidence))
     else:

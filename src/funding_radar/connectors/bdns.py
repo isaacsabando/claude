@@ -66,6 +66,10 @@ class BDNSConnector(Connector):
                 params["tiposBeneficiario"] = ",".join(str(x) for x in cfg["beneficiary_type_ids"])
             if purpose is not None:
                 params["finalidad"] = purpose
+            if cfg.get("organ_ids"):  # órganos convocantes concretos (la API no incluye los dependientes del padre)
+                params["organos"] = ",".join(str(x) for x in cfg["organ_ids"])
+            if cfg.get("admin_type"):  # C = Estado, A = comunidad autónoma, L = local, O = otros
+                params["tipoAdministracion"] = cfg["admin_type"]
             res = self.get(self._api("/convocatorias/busqueda"), params=params, ttl_s=3600).json()
             yield from res.get("content", [])
             if res.get("last", True):

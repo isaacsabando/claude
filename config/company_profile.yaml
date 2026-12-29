@@ -7,6 +7,9 @@ company:
   # SUPUESTO: Cantabria.
   region_nuts2: "ES13"   # Cantabria
   region_name: "Cantabria"
+  # Otras comunidades cuyas ayudas se quieren vigilar (NUTS2). Sus convocatorias no se dan por elegibles:
+  # aparecen como "a confirmar", porque suelen exigir sede o centro de trabajo allí. ES12 = Asturias.
+  additional_regions_nuts2: ["ES12"]
   employees: 15
   annual_turnover_eur: null        # completar (afecta a la definición de pyme)
   balance_sheet_eur: null

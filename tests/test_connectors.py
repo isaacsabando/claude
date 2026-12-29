@@ -138,3 +138,14 @@ class TestCascadeHub:
         titles = [r.title for r in conn.fetch()]
         assert titles == ["SECURE 2nd Open Call – CRA Compliance Funding"]  # el webinar se descarta
         assert conn.errors == []
+
+
+@respx.mock
+def test_bdns_filters_by_organ_and_admin_type(settings):
+    route = respx.get(f"{BDNS}/convocatorias/busqueda").mock(
+        return_value=httpx.Response(200, json={"content": [], "last": True}))
+    spec = SourceSpec("bdns_cantabria", BDNS, min_interval_s=0,
+                      config={"organ_ids": [3859, 6202], "admin_type": "A", "beneficiary_type_ids": [3]})
+    assert list(BDNSConnector(spec, PoliteClient(settings)).fetch()) == []
+    params = route.calls[0].request.url.params
+    assert params["organos"] == "3859,6202" and params["tipoAdministracion"] == "A" and "finalidad" not in params

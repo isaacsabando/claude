@@ -61,3 +61,15 @@ scraping**; el scraping HTML/Playwright solo cuando no exista alternativa y las 
 
 Proceso de alta: investigar interfaz → revisar condiciones de uso → implementar conector + fixtures reales →
 pruebas → activar (`PATCH /sources/{key}?status=active&terms_reviewed=true`) → vigilar calidad 2 semanas.
+
+
+## Cantabria y Asturias (vía BDNS)
+
+Las ayudas del Gobierno de Cantabria (todas las consejerías y entes: SODERCAN, ICAF...), de la Cámara de Comercio
+de Cantabria, del Principado de Asturias (consejerías, SEKUENS, FICYT, ASTUREX), de la SRP y de las Cámaras de
+Oviedo, Gijón y Avilés se publican en la BDNS. Se rastrean con el mismo conector `bdns`, filtrando por los códigos
+de órgano convocante (`organ_ids`, obtenidos de `/organos?idAdmon=A|O`). La API no incluye los órganos
+dependientes al filtrar por el padre, por eso se listan todos. Fuentes: `bdns_cantabria`, `bdns_asturias`.
+
+Asturias figura como región secundaria (`additional_regions_nuts2` en el perfil): sus convocatorias aparecen
+como "a confirmar", porque las ayudas autonómicas suelen exigir sede o centro de trabajo en la comunidad.

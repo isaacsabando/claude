@@ -23,6 +23,50 @@ sources:
       fetch_detail: true
       download_documents: true
       max_documents_per_call: 3
+  - key: bdns_cantabria
+    name: "Cantabria – Gobierno (todas las consejerías), SODERCAN, ICAF y Cámara de Comercio (vía BDNS)"
+    base_url: "https://www.infosubvenciones.es/bdnstrans/api"
+    method: api
+    connector: bdns
+    reliability: official_aggregator
+    jurisdiction: ES-CB
+    tier: 1
+    status: active
+    check_every_hours: 24
+    min_interval_s: 1.5
+    terms_url: "https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal"
+    notes: "Códigos de órgano BDNS: todos los dependientes del Gobierno de Cantabria (incl. SODERCAN 3859/5001, Instituto de Finanzas 6375) y Cámara de Comercio de Cantabria (6202)"
+    config:
+      lookback_days: 60
+      page_size: 50
+      max_pages: 10
+      beneficiary_type_ids: [3]          # pymes; sin filtro de finalidad: todas las líneas de estos órganos
+      organ_ids: [1231, 1232, 1233, 1234, 1235, 1236, 1237, 1238, 1239, 1240, 1241, 1242, 1243, 1244, 1245, 1246, 1247, 1248, 1249, 1250, 1251, 1252, 1253, 1254, 1255, 1256, 1258, 1259, 1260, 1261, 1262, 1263, 1264, 1265, 1266, 1267, 1268, 1269, 1271, 1272, 1273, 1274, 1275, 1276, 1277, 1278, 1279, 2331, 2397, 2398, 2647, 2648, 2649, 2650, 2651, 2652, 2653, 2654, 2655, 3859, 3879, 3980, 4364, 4476, 4988, 4989, 4990, 4991, 4992, 4993, 4994, 4995, 4996, 4997, 4998, 4999, 5000, 5001, 5002, 5003, 5004, 5005, 5006, 5007, 5008, 5009, 5010, 5011, 5012, 5013, 5044, 5045, 5046, 5047, 5048, 5049, 5050, 5721, 6005, 6006, 6098, 6375, 6941, 6942, 6943, 7252, 6202]
+      fetch_detail: true
+      download_documents: true
+      max_documents_per_call: 2
+  - key: bdns_asturias
+    name: "Asturias – Principado (todas las consejerías), SEKUENS, SRP, ASTUREX y Cámaras (vía BDNS)"
+    base_url: "https://www.infosubvenciones.es/bdnstrans/api"
+    method: api
+    connector: bdns
+    reliability: official_aggregator
+    jurisdiction: ES-AS
+    tier: 1
+    status: active
+    check_every_hours: 24
+    min_interval_s: 1.5
+    terms_url: "https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal"
+    notes: "Códigos de órgano BDNS: dependientes del Principado (incl. Agencia SEKUENS 1225, FICYT 4980, ASTUREX 6235), SRP (7452) y Cámaras de Oviedo, Gijón y Avilés (5319, 5412, 5436)"
+    config:
+      lookback_days: 60
+      page_size: 50
+      max_pages: 10
+      beneficiary_type_ids: [3]          # pymes; sin filtro de finalidad: todas las líneas de estos órganos
+      organ_ids: [1213, 1214, 1215, 1216, 1217, 1218, 1219, 1220, 1221, 1222, 1223, 1224, 1225, 1226, 1227, 1228, 1230, 3359, 3360, 3361, 3362, 3363, 3364, 3365, 4970, 4971, 4972, 4973, 4974, 4975, 4976, 4977, 4978, 4979, 4980, 4981, 4982, 4983, 4985, 5817, 5818, 6235, 6832, 5319, 5412, 5436, 7452]
+      fetch_detail: true
+      download_documents: true
+      max_documents_per_call: 2
   - key: eu_ft
     name: "EU Funding & Tenders Portal – grants (topics)"
     base_url: "https://api.tech.ec.europa.eu/search-api/prod/rest/search"
@@ -87,10 +131,13 @@ sources:
   - {key: eoi, name: "EOI – programas para pymes", base_url: "https://www.eoi.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate}
   - {key: place, name: "Plataforma de Contratación del Sector Público (ATOM/sindicación)", base_url: "https://contrataciondelestado.es", method: rss, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Ofrece ficheros ATOM de licitaciones. Filtrar por CPV TIC y procedimientos de CPI"}
   - {key: one, name: "Plataforma ONE (Oficina Nacional de Emprendimiento)", base_url: "https://one.gob.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate}
-  # ---------- Autonómicas (Galicia) ----------
-  - {key: igape, name: "IGAPE – ayudas", base_url: "https://www.igape.es", method: html, reliability: official, jurisdiction: ES-GA, tier: 2, status: candidate, notes: "La mayoría de líneas IGAPE se publican en BDNS y DOG: usar como verificación"}
-  - {key: gain, name: "GAIN – Axencia Galega de Innovación", base_url: "https://gain.xunta.gal", method: html, reliability: official, jurisdiction: ES-GA, tier: 2, status: candidate}
-  - {key: dog, name: "DOG – Diario Oficial de Galicia", base_url: "https://www.xunta.gal/diario-oficial-galicia", method: rss, reliability: official, jurisdiction: ES-GA, tier: 3, status: candidate}
+  # ---------- Autonómicas (Cantabria y Asturias): webs de referencia para verificar ----------
+  # Las convocatorias de estos organismos ya se rastrean vía BDNS (bdns_cantabria, bdns_asturias).
+  - {key: sodercan, name: "SODERCAN – ayudas", base_url: "https://www.sodercan.es", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate, notes: "Sus líneas se publican en BDNS (órganos 3859/5001) y BOC"}
+  - {key: boc, name: "BOC – Boletín Oficial de Cantabria", base_url: "https://boc.cantabria.es", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate}
+  - {key: camara_cantabria, name: "Cámara de Comercio de Cantabria", base_url: "https://www.camaracantabria.com", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate, notes: "Programas Cámara (Pyme Digital, Cibersegura, PICE...) publicados en BDNS (órgano 6202)"}
+  - {key: sekuens, name: "SEKUENS – Agencia de Ciencia, Competitividad Empresarial e Innovación de Asturias", base_url: "https://www.sekuens.es", method: html, reliability: official, jurisdiction: ES-AS, tier: 3, status: candidate, notes: "Antiguo IDEPA/FICYT; publica en BDNS (órganos 1225/4980)"}
+  - {key: bopa, name: "BOPA – Boletín Oficial del Principado de Asturias", base_url: "https://sede.asturias.es/bopa", method: html, reliability: official, jurisdiction: ES-AS, tier: 3, status: candidate}
   # ---------- Europeas ----------
   - {key: ted, name: "TED – Tenders Electronic Daily (API v3)", base_url: "https://api.ted.europa.eu", method: api, reliability: official, jurisdiction: EU, tier: 2, status: candidate, notes: "API de búsqueda oficial; filtrar CPV 72*, 48*, 73* (I+D) y procedimientos de innovación"}
   - {key: eic, name: "EIC (vía F&T Portal)", base_url: "https://eic.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Topics EIC ya cubiertos por eu_ft"}
