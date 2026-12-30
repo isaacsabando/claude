@@ -64,8 +64,9 @@ calls:
     funding_type: grant
     category: rdi_call
     participation: consortium_required
-    deadline: 2027-03-04
-    deadline_text: "Fase internacional hasta el 04/03/2027 (según el documento aportado; verificar)"
+    deadline: 2027-02-10
+    deadline_note: "Se toma la fecha más temprana de las dos fuentes (10/02/2027) hasta verificarla"
+    deadline_text: "Fuentes no coincidentes: 04/03/2027 (documento aportado) o 10/02/2027 (EmprenemJunts). Verificar"
     individual_max_eur: 400000
     individual_max_eur_note: "Hasta 400.000 € por pyme según la convocatoria anterior: puede cambiar"
     keywords: [I+D, pyme, consorcio internacional, Eurostars, CDTI]

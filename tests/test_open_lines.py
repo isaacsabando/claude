@@ -104,3 +104,18 @@ def test_direct_with_end_date_is_not_permanent():
                              "fechaFinSolicitud": "2027-03-01"})
     assert not is_open_line({"abierto": True, "tipoConvocatoria": DIRECT, "descripcion": "Ayudas a pymes",
                              "textFin": "31 de marzo de 2027"})
+
+
+def test_private_challenges_file_loads():
+    from funding_radar.connectors.curated import load_curated
+    from funding_radar.settings import get_settings
+
+    items = load_curated(get_settings().config_dir / "curated_challenges.yaml")
+    assert any(i["id"] == "xtela-2026-4a-edicion" for i in items)
+    conn = CuratedConnector(SourceSpec(key="retos_privados", base_url="x",
+                                       config={"file": "curated_challenges.yaml"}), None)
+    recs = [conn.normalize(r) for r in conn.fetch()]
+    assert all(r.lead_only and r.official_url.known for r in recs)
+    # sin convocatoria 2027 publicada no se inventan fechas
+    assert all(r.deadline.known or r.external_id.startswith("xtela") is False for r in recs)
+    assert all(not r.deadline.known for r in recs if not r.external_id.startswith("xtela"))

@@ -85,3 +85,10 @@ como "a confirmar", porque las ayudas autonómicas suelen exigir sede o centro d
 - `curated` (config/curated_calls.yaml): modalidades sin ficha propia en la BDNS (Mi Primer Proyecto CDTI,
   Transferencia Cervera, Eurostars). Se marcan «pendiente de verificar» (`lead_only`) hasta comprobarlas.
 - El resultado de la comprobación de acceso a cada fuente candidata está en su campo `notes` (pestaña Fuentes).
+
+## Retos de empresas privadas
+
+- Fuente `retos_privados` (config/curated_challenges.yaml): Xtela, ANCES Open Innovation, ACCIONA I'MNOVATION, Sacyr
+  iChallenges, Repsol, ONCE Innova, BAT Bizkaia, EDP Energy Starter e Iberdrola PERSEO.
+- No hay base de datos oficial: las fichas se mantienen a mano. Mientras un programa no publique su edición de 2027
+  no se ponen fechas; la ventana estimada va como texto. Al publicarse, añadir `open_date`/`deadline` reales.

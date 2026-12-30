@@ -44,7 +44,8 @@ def pipeline(session, settings, tmp_path):
         s.min_interval_s = 0
         if s.key == "bdns":
             s.config = {**s.config, "purpose_ids": [17]}
-        if s.key in ("bdns_cantabria", "bdns_asturias", "bdns_cdti", "bdns_estatal_abiertas", "curated"):
+        if s.key in ("bdns_cantabria", "bdns_asturias", "bdns_cdti", "bdns_estatal_abiertas", "curated",
+                     "retos_privados"):
             # mismas respuestas simuladas que bdns (o fichas locales): se prueban aparte
             s.status = "paused"
     session.commit()

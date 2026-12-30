@@ -88,6 +88,21 @@ sources:
     notes: "Fichas en config/curated_calls.yaml con enlace oficial; marcadas «pendiente de verificar» hasta comprobarlas"
     config:
       file: curated_calls.yaml
+  - key: retos_privados
+    name: "Retos de empresas privadas (Xtela, ANCES, ACCIONA, Sacyr, Repsol, ONCE, BAT, EDP, Iberdrola)"
+    base_url: "https://xtela.net"
+    method: manual
+    connector: curated
+    reliability: third_party
+    jurisdiction: ES
+    tier: 2
+    status: active
+    check_every_hours: 24
+    notes: >-
+      Fichas en config/curated_challenges.yaml. No existe una base de datos oficial de retos privados: se mantienen a
+      mano desde la web de cada programa. Las ventanas 2027 son estimaciones y sólo figuran como texto.
+    config:
+      file: curated_challenges.yaml
   - key: bdns_cantabria
     name: "Cantabria – Gobierno (todas las consejerías), SODERCAN, ICAF y Cámara de Comercio (vía BDNS)"
     base_url: "https://www.infosubvenciones.es/bdnstrans/api"

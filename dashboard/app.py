@@ -137,7 +137,7 @@ def plazo(i: dict) -> str:
         return f"Hasta {date.fromisoformat(i['deadline'][:10]).strftime('%d/%m/%Y')}"
     if i.get("status") == "forthcoming" and i.get("open_date"):
         return f"Abre {date.fromisoformat(i['open_date'][:10]).strftime('%d/%m/%Y')}"
-    return "Ver bases"
+    return (i.get("deadline_text") or "Ver bases")[:160]
 
 
 # --------------------------------------------------------------------------------------- abiertas + informes
@@ -181,6 +181,27 @@ with tab_open:
             "Enlace": st.column_config.LinkColumn("Enlace", display_text="abrir")})
         st.download_button("Descargar CSV", odf.to_csv(index=False).encode("utf-8"),
                            file_name=f"ayudas_abiertas_{date.today().isoformat()}.csv", mime="text/csv")
+    st.divider()
+    st.markdown("### Retos de empresas privadas")
+    st.caption("Programas de innovación abierta de empresas (ONCE, ACCIONA, Repsol, EDP, Sacyr, Iberdrola…) y de "
+               "quienes los agrupan (Xtela, ANCES, BAT). Fichas mantenidas a mano: las ventanas de 2027 son "
+               "estimaciones hasta que cada programa publique su convocatoria.")
+    ch = (api("GET", "/opportunities", params={"limit": 200, "category": ["tech_challenge", "paid_pilot"],
+                                                "status": ["open", "forthcoming", "unknown"],
+                                                "include_unknown_amount": True}) or {"items": []})["items"]
+    if not ch:
+        st.info("Todavía no hay retos cargados (se cargan en el próximo rastreo).")
+    else:
+        order = {"open": 0, "forthcoming": 1, "unknown": 2}
+        cdf2 = pd.DataFrame([{
+            "Estado": {"open": "🟢 Abierto", "forthcoming": "🔵 Próximo"}.get(i["status"], "⏳ 2027 sin publicar"),
+            "Reto / programa": i["title"], "Plazo / ventana": plazo(i),
+            "Importe": eur(i["individual_max_eur"]) if i["individual_max_eur"] else "No consta",
+            "Enlace": i["official_url"] or i["source_url"], "Organismo": i["organism"] or "—",
+            "Qué hubo en 2026": i.get("summary") or "—",
+        } for i in sorted(ch, key=lambda x: (order.get(x["status"], 3), x["deadline"] or "9999"))])
+        st.dataframe(cdf2, hide_index=True, use_container_width=True, column_config={
+            "Enlace": st.column_config.LinkColumn("Enlace", display_text="abrir")})
     st.divider()
     reports = sorted(REPORTS_DIR.glob("*.md"), reverse=True) if REPORTS_DIR.exists() else []
     for rp in reports:

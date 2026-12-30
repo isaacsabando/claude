@@ -53,6 +53,8 @@ def call_summary(c: Call) -> dict[str, Any]:
         "first_seen_at": c.first_seen_at, "last_changed_at": c.last_changed_at, "version": c.current_version,
         "duplicate_of_id": c.duplicate_of_id,
         "is_rolling": bool((c.record or {}).get("is_rolling")),
+        "deadline_text": (c.record or {}).get("deadline_text"),
+        "summary": ((c.record or {}).get("summary") or "")[:600] or None,
         "data_confidence": (c.score_detail or {}).get("data_confidence"),
         "recommendation": (c.score_detail or {}).get("recommendation"),
     }
