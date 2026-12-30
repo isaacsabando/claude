@@ -113,3 +113,8 @@ def test_clients_api(session, api):
     assert api.post("/clients/talleres-perez/rematch").status_code == 200
     assert api.delete("/clients/talleres-perez").json() == {"deleted": "talleres-perez"}
     assert api.get("/clients/talleres-perez/matches").status_code == 404
+
+
+def test_segment_prefix_is_reserved(api):
+    r = api.put("/clients/seg-x", json={"key": "seg-x", "name": "X", "region_nuts2": "ES13"})
+    assert r.status_code == 422

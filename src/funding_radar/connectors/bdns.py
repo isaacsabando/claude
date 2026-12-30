@@ -64,7 +64,8 @@ def is_open_line(det: dict) -> bool:
     from funding_radar.analyzer.textutils import normalize
 
     tipo = normalize(det.get("tipoConvocatoria") or "")
-    return bool(det.get("abierto")) and "concesion directa" in tipo \
+    has_end = bool(parse_date(det.get("fechaFinSolicitud")) or _text_date(det.get("textFin")))
+    return bool(det.get("abierto")) and "concesion directa" in tipo and not has_end \
         and not NOMINATIVE.search(normalize(det.get("descripcion") or ""))
 
 

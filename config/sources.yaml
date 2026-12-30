@@ -71,9 +71,8 @@ sources:
       admin_type: C
       beneficiary_type_ids: [3]
       fetch_detail: true
-      only_open: true
-      latest_edition_only: true
-      open_lines_max_age_days: 400
+      only_open: true                    # sin latest_edition_only: títulos parecidos (p. ej. ferias ICEX) son
+      open_lines_max_age_days: 400       # convocatorias distintas; las ediciones antiguas se descartan por antigüedad
       text_deadline_keep_days: 100
       download_documents: false
   - key: curated

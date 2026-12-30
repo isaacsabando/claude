@@ -97,3 +97,10 @@ def test_pdf_deadline_ignored_for_permanent_lines():
     rec.is_rolling = True
     DocumentAnalyzer._set(rec, "deadline", Fact.estimated(date(2010, 12, 21), Evidence(source_url="https://x")))
     assert not rec.deadline.known
+
+
+def test_direct_with_end_date_is_not_permanent():
+    assert not is_open_line({"abierto": True, "tipoConvocatoria": DIRECT, "descripcion": "Ayudas a pymes",
+                             "fechaFinSolicitud": "2027-03-01"})
+    assert not is_open_line({"abierto": True, "tipoConvocatoria": DIRECT, "descripcion": "Ayudas a pymes",
+                             "textFin": "31 de marzo de 2027"})

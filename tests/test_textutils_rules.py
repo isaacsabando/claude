@@ -93,3 +93,11 @@ def test_deadline_rate_duration_complexity():
     assert rules.estimate_complexity("Lump sum, short application via online form", pages=6).value == Complexity.LOW
     assert rules.estimate_complexity("memoria técnica, plan de negocio, informe de auditor, aval, entrevista",
                                      pages=60).value == Complexity.HIGH
+
+
+def test_expense_cap_across_amounts_is_not_aid_max():
+    from funding_radar.analyzer.rules import extract_amounts
+
+    t = ("los gastos de gestión y coordinación del proyecto con un límite de 6.000 euros por entidad beneficiaria e "
+         "hito, incrementándose hasta los 8.000 euros para los proyectos de I+D en Cooperación Tecnológica")
+    assert "individual_max" not in extract_amounts(t)

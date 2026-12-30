@@ -32,7 +32,7 @@ EXCLUDE_CUES = ("minimis", "facturacion", "turnover", "volumen de negocio", "bal
                 "gasto minimo", "minimum eligible", "presupuesto minimo", "inversion minima",
                 # sublímites de partidas de gasto (no son el importe de la ayuda)
                 "limite de", "viaje", "travel", "subcontrat", "dietas", "gastos de auditoria", "auditor",
-                "overheads", "costes indirectos", "equipment costs")
+                "overheads", "costes indirectos", "equipment costs", "gastos de gestion")
 
 
 @dataclass
@@ -70,8 +70,10 @@ def extract_amounts(text: str, pages_offsets: list[int] | None = None) -> dict[s
         end = pos + len(lit)
         before = tnorm[max(prev_end, pos - 140): pos]
         after = tnorm[end: min(next_start, end + 70)]
-        win = before + " " + tnorm[pos:end] + " " + after
-        if any(c in win for c in EXCLUDE_CUES):
+        # Las exclusiones (sublímites de gasto, mínimos...) se buscan en todo el contexto, aunque crucen otro
+        # importe: «límite de 6.000 euros…, incrementándose hasta los 8.000 euros» es un tope de gasto, no la ayuda.
+        wide = tnorm[max(0, pos - 140): pos] + " " + tnorm[pos:end] + " " + after
+        if any(c in wide for c in EXCLUDE_CUES):
             continue
         hit = RuleHit(value, context(text, pos, 140), _page_of(pages_offsets, pos))
         if any(c in before[-45:] or c in after[:50] for c in TOTAL_CUES):

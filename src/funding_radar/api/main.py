@@ -267,6 +267,8 @@ def upsert_client(key: str, body: ClientIn, db: DB) -> dict:
     """Crea o actualiza un cliente y recalcula a qué ayudas vigentes puede optar."""
     if body.key != key:
         raise HTTPException(422, "La clave de la URL y la del cuerpo no coinciden")
+    if key.startswith("seg-"):
+        raise HTTPException(422, "El prefijo «seg-» está reservado a los tipos de cliente (config/client_segments.yaml)")
     c = db.execute(select(ClientProfile).where(ClientProfile.key == key)).scalar_one_or_none()
     if c is None:
         c = ClientProfile(key=key, name=body.name)
