@@ -1,5 +1,7 @@
 # Plan de desarrollo
 
+> La lista de tareas detallada y actualizada (30/12/2026) está en [TAREAS.md](TAREAS.md).
+
 ## Fase 0 — Diseño ✅
 Arquitectura, modelo de datos, contratos Pydantic con procedencia (`Fact`), investigación de interfaces oficiales.
 

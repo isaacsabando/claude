@@ -141,6 +141,10 @@ Las pruebas usan respuestas **reales** capturadas de BDNS, Funding & Tenders y C
 
 ## Documentación
 
+- [Diseño funcional](docs/DISENO_FUNCIONAL.md)
+- [Diseño técnico](docs/DISENO_TECNICO.md)
+- [Requisitos](docs/REQUISITOS.md)
+- [Lista de tareas](docs/TAREAS.md)
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Modelo de datos](docs/DATA_MODEL.md)
 - [Fuentes e interfaces oficiales investigadas](docs/SOURCES.md)
