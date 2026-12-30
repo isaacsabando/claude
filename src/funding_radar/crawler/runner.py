@@ -48,6 +48,7 @@ def sync_sources_from_yaml(session: Session, config_dir=None) -> int:
             src.config = s.get("config", src.config)
             src.connector = s.get("connector", src.connector)
             src.base_url = s.get("base_url", src.base_url)
+            src.notes = s.get("notes", src.notes)
     session.flush()
     return n
 

@@ -73,3 +73,15 @@ dependientes al filtrar por el padre, por eso se listan todos. Fuentes: `bdns_ca
 
 Asturias figura como región secundaria (`additional_regions_nuts2` en el perfil): sus convocatorias aparecen
 como "a confirmar", porque las ayudas autonómicas suelen exigir sede o centro de trabajo en la comunidad.
+
+## CDTI y ayudas estatales abiertas (30/12/2026)
+
+- **cdti.es bloquea el acceso automatizado** (muro anti-bots). Las líneas del CDTI se obtienen de la BDNS
+  (fuente `bdns_cdti`, órgano 1768) y se conserva sólo la edición más reciente de cada línea.
+- Las líneas permanentes (Proyectos de I+D, LIC, Crecimiento de empresas innovadoras, LIEE) figuran en la BDNS como
+  «concesión directa – instrumental» con `abierto=true`: se tratan como **abiertas todo el año** (`is_rolling`) y no
+  se descartan como nominativas. Las nominativas («a favor de», «aportación al…», «a la Fundación…») sí se descartan.
+- `bdns_estatal_abiertas` recorre 14 meses de convocatorias del Estado para pymes y guarda sólo las que siguen abiertas.
+- `curated` (config/curated_calls.yaml): modalidades sin ficha propia en la BDNS (Mi Primer Proyecto CDTI,
+  Transferencia Cervera, Eurostars). Se marcan «pendiente de verificar» (`lead_only`) hasta comprobarlas.
+- El resultado de la comprobación de acceso a cada fuente candidata está en su campo `notes` (pestaña Fuentes).

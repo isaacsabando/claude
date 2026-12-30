@@ -11,7 +11,8 @@ from sqlalchemy.orm import Session
 from funding_radar.models import AppSetting
 from funding_radar.settings import get_settings
 
-CONFIG_FILES = {"company": "company_profile.yaml", "scoring": "scoring.yaml", "sources": "sources.yaml"}
+CONFIG_FILES = {"company": "company_profile.yaml", "scoring": "scoring.yaml", "sources": "sources.yaml",
+                "client_segments": "client_segments.yaml", "curated_calls": "curated_calls.yaml"}
 
 
 def _deep_merge(base: dict, override: dict) -> dict:

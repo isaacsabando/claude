@@ -23,6 +23,72 @@ sources:
       fetch_detail: true
       download_documents: true
       max_documents_per_call: 3
+  - key: bdns_cdti
+    name: "CDTI – todas sus líneas y convocatorias (vía BDNS)"
+    base_url: "https://www.infosubvenciones.es/bdnstrans/api"
+    method: api
+    connector: bdns
+    reliability: official_aggregator
+    jurisdiction: ES
+    tier: 1
+    status: active
+    check_every_hours: 24
+    min_interval_s: 1.5
+    terms_url: "https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal"
+    notes: >-
+      Órgano BDNS 1768 (CDTI E.P.E.). La web cdti.es bloquea el acceso automatizado (muro anti-bots), por eso se usa
+      la BDNS. Las líneas permanentes (Proyectos de I+D, LIC, Crecimiento, LIEE) figuran como «concesión directa»
+      abiertas todo el año: se tratan como abiertas, no como caducadas. Sólo se conserva la edición más reciente de
+      cada línea (la BDNS sigue marcando abiertas las de 2018-2025).
+    config:
+      organ_ids: [1768]                  # CDTI E.P.E.
+      lookback_days: 3300                # desde 2018: las líneas permanentes se publican una vez al año
+      page_size: 100
+      max_pages: 5
+      fetch_detail: true
+      only_open: true                    # sólo las que siguen admitiendo solicitudes
+      latest_edition_only: true
+      open_lines_max_age_days: 400       # una línea «abierta» sin reeditar en >400 días se considera sustituida
+      download_documents: true
+      max_documents_per_call: 2
+  - key: bdns_estatal_abiertas
+    name: "Ayudas estatales abiertas para pymes (vía BDNS, Administración General del Estado)"
+    base_url: "https://www.infosubvenciones.es/bdnstrans/api"
+    method: api
+    connector: bdns
+    reliability: official_aggregator
+    jurisdiction: ES
+    tier: 1
+    status: active
+    check_every_hours: 48
+    min_interval_s: 1.5
+    terms_url: "https://www.infosubvenciones.es/bdnstrans/GE/es/avisolegal"
+    notes: "Recorre 14 meses hacia atrás y conserva sólo las que siguen abiertas (fecha fin futura o abiertas en BDNS)"
+    config:
+      lookback_days: 425
+      page_size: 100
+      max_pages: 40
+      admin_type: C
+      beneficiary_type_ids: [3]
+      fetch_detail: true
+      only_open: true
+      latest_edition_only: true
+      open_lines_max_age_days: 400
+      text_deadline_keep_days: 100
+      download_documents: false
+  - key: curated
+    name: "Fichas curadas (líneas sin convocatoria propia en BDNS: Mi Primer Proyecto CDTI, Cervera, Eurostars…)"
+    base_url: "https://www.cdti.es"
+    method: manual
+    connector: curated
+    reliability: third_party
+    jurisdiction: ES
+    tier: 2
+    status: active
+    check_every_hours: 24
+    notes: "Fichas en config/curated_calls.yaml con enlace oficial; marcadas «pendiente de verificar» hasta comprobarlas"
+    config:
+      file: curated_calls.yaml
   - key: bdns_cantabria
     name: "Cantabria – Gobierno (todas las consejerías), SODERCAN, ICAF y Cámara de Comercio (vía BDNS)"
     base_url: "https://www.infosubvenciones.es/bdnstrans/api"
@@ -120,33 +186,33 @@ sources:
       max_pages: 3
 
   # ---------- Tier 2: nacionales con interfaz estructurada o RSS (pendiente de validar) ----------
-  - {key: boe, name: "BOE – API de datos abiertos (sumario)", base_url: "https://www.boe.es/datosabiertos/api/", method: api, reliability: official, jurisdiction: ES, tier: 2, status: candidate, terms_url: "https://www.boe.es/datosabiertos/"}
-  - {key: cdti, name: "CDTI – convocatorias y ayudas", base_url: "https://www.cdti.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Muchas convocatorias CDTI también aparecen en BDNS: verificar solapamiento antes de rastrear"}
-  - {key: redes, name: "Red.es – convocatorias", base_url: "https://www.red.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
-  - {key: aei, name: "Agencia Estatal de Investigación", base_url: "https://www.aei.gob.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
-  - {key: enisa, name: "ENISA – préstamos participativos", base_url: "https://www.enisa.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
-  - {key: incibe, name: "INCIBE – convocatorias y compra pública", base_url: "https://www.incibe.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
-  - {key: ipyme, name: "IPYME – guía de ayudas", base_url: "https://ipyme.org", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate}
-  - {key: icex, name: "ICEX", base_url: "https://www.icex.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate}
-  - {key: eoi, name: "EOI – programas para pymes", base_url: "https://www.eoi.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate}
-  - {key: place, name: "Plataforma de Contratación del Sector Público (ATOM/sindicación)", base_url: "https://contrataciondelestado.es", method: rss, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Ofrece ficheros ATOM de licitaciones. Filtrar por CPV TIC y procedimientos de CPI"}
-  - {key: one, name: "Plataforma ONE (Oficina Nacional de Emprendimiento)", base_url: "https://one.gob.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate}
+  - {key: boe, name: "BOE – API de datos abiertos (sumario)", base_url: "https://www.boe.es/datosabiertos/api/", method: api, reliability: official, jurisdiction: ES, tier: 2, status: candidate, terms_url: "https://www.boe.es/datosabiertos/", notes: "Acceso 30/12/2026: accesible (API de sumario diario en XML, p. ej. /datosabiertos/api/boe/sumario/AAAAMMDD)"}
+  - {key: cdti, name: "CDTI – convocatorias y ayudas", base_url: "https://www.cdti.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Acceso 30/12/2026: BLOQUEADO para acceso automático (muro anti-bots Incapsula). Alternativa: fuente bdns_cdti + fichas curadas. Muchas convocatorias CDTI también aparecen en BDNS: verificar solapamiento antes de rastrear"}
+  - {key: redes, name: "Red.es – convocatorias", base_url: "https://www.red.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Acceso 30/12/2026: BLOQUEADO (HTTP 403 a clientes automáticos). Sus convocatorias se recogen vía BDNS (órgano 682)"}
+  - {key: aei, name: "Agencia Estatal de Investigación", base_url: "https://www.aei.gob.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Acceso 30/12/2026: accesible (buscador HTML con filtro Estado=Abierta; a 30/12/2026 no lista convocatorias abiertas)"}
+  - {key: enisa, name: "ENISA – préstamos participativos", base_url: "https://www.enisa.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Acceso 30/12/2026: accesible (portada HTML; líneas de préstamo permanentes, sin listado estructurado)"}
+  - {key: incibe, name: "INCIBE – convocatorias y compra pública", base_url: "https://www.incibe.es", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Acceso 30/12/2026: BLOQUEADO (devuelve página de error a clientes automáticos). Vía BDNS (órgano 5108)"}
+  - {key: ipyme, name: "IPYME – guía de ayudas", base_url: "https://ipyme.org", method: html, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML)"}
+  - {key: icex, name: "ICEX", base_url: "https://www.icex.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML); sus convocatorias de ferias y ICEX Next también están en BDNS"}
+  - {key: eoi, name: "EOI – programas para pymes", base_url: "https://www.eoi.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML)"}
+  - {key: place, name: "Plataforma de Contratación del Sector Público (ATOM/sindicación)", base_url: "https://contrataciondelestado.es", method: rss, reliability: official, jurisdiction: ES, tier: 2, status: candidate, notes: "Acceso 30/12/2026: accesible. Ofrece ficheros ATOM de licitaciones. Filtrar por CPV TIC y procedimientos de CPI"}
+  - {key: one, name: "Plataforma ONE (Oficina Nacional de Emprendimiento)", base_url: "https://one.gob.es", method: html, reliability: official, jurisdiction: ES, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML)"}
   # ---------- Autonómicas (Cantabria y Asturias): webs de referencia para verificar ----------
   # Las convocatorias de estos organismos ya se rastrean vía BDNS (bdns_cantabria, bdns_asturias).
-  - {key: sodercan, name: "SODERCAN – ayudas", base_url: "https://www.sodercan.es", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate, notes: "Sus líneas se publican en BDNS (órganos 3859/5001) y BOC"}
-  - {key: boc, name: "BOC – Boletín Oficial de Cantabria", base_url: "https://boc.cantabria.es", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate}
-  - {key: camara_cantabria, name: "Cámara de Comercio de Cantabria", base_url: "https://www.camaracantabria.com", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate, notes: "Programas Cámara (Pyme Digital, Cibersegura, PICE...) publicados en BDNS (órgano 6202)"}
-  - {key: sekuens, name: "SEKUENS – Agencia de Ciencia, Competitividad Empresarial e Innovación de Asturias", base_url: "https://www.sekuens.es", method: html, reliability: official, jurisdiction: ES-AS, tier: 3, status: candidate, notes: "Antiguo IDEPA/FICYT; publica en BDNS (órganos 1225/4980)"}
-  - {key: bopa, name: "BOPA – Boletín Oficial del Principado de Asturias", base_url: "https://sede.asturias.es/bopa", method: html, reliability: official, jurisdiction: ES-AS, tier: 3, status: candidate}
+  - {key: sodercan, name: "SODERCAN – ayudas", base_url: "https://www.sodercan.es", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible, pero el portal ayudas.sodercan.es es una aplicación JavaScript con API privada: se usa BDNS. Sus líneas se publican en BDNS (órganos 3859/5001) y BOC"}
+  - {key: boc, name: "BOC – Boletín Oficial de Cantabria", base_url: "https://boc.cantabria.es", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate, notes: "Acceso 30/12/2026: SIN RESPUESTA (el servidor corta la conexión a clientes automáticos)"}
+  - {key: camara_cantabria, name: "Cámara de Comercio de Cantabria", base_url: "https://www.camaracantabria.com", method: html, reliability: official, jurisdiction: ES-CB, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML, dominio camaracantabria.com). Programas Cámara (Pyme Digital, Cibersegura, PICE...) publicados en BDNS (órgano 6202)"}
+  - {key: sekuens, name: "SEKUENS – Agencia de Ciencia, Competitividad Empresarial e Innovación de Asturias", base_url: "https://www.sekuens.es", method: html, reliability: official, jurisdiction: ES-AS, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (redirige a www.idepa.es). Antiguo IDEPA/FICYT; publica en BDNS (órganos 1225/4980)"}
+  - {key: bopa, name: "BOPA – Boletín Oficial del Principado de Asturias", base_url: "https://sede.asturias.es/bopa", method: html, reliability: official, jurisdiction: ES-AS, tier: 3, status: candidate, notes: "Acceso 30/12/2026: SIN RESPUESTA (el servidor corta la conexión a clientes automáticos)"}
   # ---------- Europeas ----------
-  - {key: ted, name: "TED – Tenders Electronic Daily (API v3)", base_url: "https://api.ted.europa.eu", method: api, reliability: official, jurisdiction: EU, tier: 2, status: candidate, notes: "API de búsqueda oficial; filtrar CPV 72*, 48*, 73* (I+D) y procedimientos de innovación"}
-  - {key: eic, name: "EIC (vía F&T Portal)", base_url: "https://eic.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Topics EIC ya cubiertos por eu_ft"}
-  - {key: eit, name: "EIT y KICs", base_url: "https://eit.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
-  - {key: digital_europe, name: "Digital Europe (vía F&T Portal)", base_url: "https://digital-strategy.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Topics DIGITAL ya cubiertos por eu_ft"}
-  - {key: eureka, name: "Eureka / Eurostars", base_url: "https://eureka.dev", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
-  - {key: innowwide, name: "Innowwide", base_url: "https://www.innowwide.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
-  - {key: ngi, name: "Next Generation Internet (NGI)", base_url: "https://ngi.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
-  - {key: nlnet, name: "NLnet Foundation", base_url: "https://nlnet.nl", method: rss, reliability: official, jurisdiction: EU, tier: 2, status: candidate, notes: "Convocatorias periódicas NGI Zero (cascade). Comprobar feed oficial"}
-  - {key: interreg, name: "Interreg (keep.eu / programas)", base_url: "https://interreg.eu", method: html, reliability: official, jurisdiction: EU, tier: 4, status: candidate}
-  - {key: esa, name: "ESA – business applications / open calls", base_url: "https://business.esa.int", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate}
-  - {key: een, name: "Enterprise Europe Network", base_url: "https://een.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 4, status: candidate}
+  - {key: ted, name: "TED – Tenders Electronic Daily (API v3)", base_url: "https://api.ted.europa.eu", method: api, reliability: official, jurisdiction: EU, tier: 2, status: candidate, notes: "Acceso 30/12/2026: accesible (API v3 con documentación Swagger). API de búsqueda oficial; filtrar CPV 72*, 48*, 73* (I+D) y procedimientos de innovación"}
+  - {key: eic, name: "EIC (vía F&T Portal)", base_url: "https://eic.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML); topics ya cubiertos por eu_ft. Topics EIC ya cubiertos por eu_ft"}
+  - {key: eit, name: "EIT y KICs", base_url: "https://eit.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (redirige a www.eit.europa.eu)"}
+  - {key: digital_europe, name: "Digital Europe (vía F&T Portal)", base_url: "https://digital-strategy.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML). Topics DIGITAL ya cubiertos por eu_ft"}
+  - {key: eureka, name: "Eureka / Eurostars", base_url: "https://www.eurekanetwork.org", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible en www.eurekanetwork.org (corregido: eureka.dev era una empresa ajena)"}
+  - {key: innowwide, name: "Innowwide", base_url: "https://www.innowwide.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (redirige a innowwide.eu)"}
+  - {key: ngi, name: "Next Generation Internet (NGI)", base_url: "https://ngi.eu", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML)"}
+  - {key: nlnet, name: "NLnet Foundation", base_url: "https://nlnet.nl", method: rss, reliability: official, jurisdiction: EU, tier: 2, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML). Convocatorias periódicas NGI Zero (cascade). Comprobar feed oficial"}
+  - {key: interreg, name: "Interreg (keep.eu / programas)", base_url: "https://interreg.eu", method: html, reliability: official, jurisdiction: EU, tier: 4, status: candidate, notes: "Acceso 30/12/2026: accesible (HTML)"}
+  - {key: esa, name: "ESA – business applications / open calls", base_url: "https://business.esa.int", method: html, reliability: official, jurisdiction: EU, tier: 3, status: candidate, notes: "Acceso 30/12/2026: accesible (business.esa.int, HTML)"}
+  - {key: een, name: "Enterprise Europe Network", base_url: "https://een.ec.europa.eu", method: html, reliability: official, jurisdiction: EU, tier: 4, status: candidate, notes: "Acceso 30/12/2026: NO DISPONIBLE el 30/12/2026 (web en mantenimiento, HTTP 503)"}

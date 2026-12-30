@@ -15,6 +15,7 @@ COPY alembic.ini ./
 COPY migrations ./migrations
 COPY config ./config
 COPY dashboard ./dashboard
+COPY reports ./reports
 COPY docker/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 

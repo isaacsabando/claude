@@ -71,8 +71,9 @@ def test_closed_calls_and_inactive_clients_are_skipped(session, company, monkeyp
 
     monkeypatch.setattr("funding_radar.clients.matcher.load_config",
                         lambda name, s: company if name == "company" else load_yaml(name))
-    assert set(match_all_clients(session, TODAY)) == {"activo"}
-    assert match_all_clients(session, date(2027, 3, 1)) == {"activo": 0}  # la convocatoria ya ha cerrado
+    assert {k for k in match_all_clients(session, TODAY) if not k.startswith("seg-")} == {"activo"}
+    later = match_all_clients(session, date(2027, 3, 1))
+    assert later["activo"] == 0 and "inactivo" not in later  # la convocatoria ya ha cerrado
 
 
 def test_large_company_beneficiary_check(company):

@@ -91,3 +91,11 @@ con los requisitos que conviene revisar y un CSV descargable.
 No se integra como fuente: su localizador de ayudas está en el área privada, sus datos proceden de la BDNS (que
 Funding Radar ya consulta directamente) y su aviso legal prohíbe ceder credenciales y reutilizar sus contenidos con
 fines comerciales. Sigue siendo útil como herramienta complementaria para cada cliente, con su Oficina Acelera Pyme.
+
+## Ayudas abiertas, informes y «Para tus clientes»
+
+- Pestaña **Ayudas abiertas e informes**: lista en vivo de lo que admite solicitudes (con filtro «Sólo CDTI») y los
+  informes de `reports/*.md`. Los informes van en el repositorio, que es **público**: no poner datos de clientes.
+- Pestaña **Para tus clientes**: tipos de cliente de `config/client_segments.yaml` (industria, agroalimentaria,
+  comercio/servicios de Cantabria y Asturias) evaluados contra las ayudas vigentes, con el motivo por el que les
+  interesa y si la ficha menciona subcontratación. Se recalculan tras cada rastreo (`match-clients`).

@@ -8,7 +8,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException, Query
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
-from funding_radar.clients.matcher import match_client
+from funding_radar.clients.matcher import load_segments, match_client, subcontracting_evidence, sync_segments
 from funding_radar.config_loader import load_config, save_override
 from funding_radar.crawler.runner import Pipeline
 from funding_radar.db import get_session
@@ -52,6 +52,7 @@ def call_summary(c: Call) -> dict[str, Any]:
         "official_url": c.official_url, "source_url": c.source_url, "user_status": c.user_status,
         "first_seen_at": c.first_seen_at, "last_changed_at": c.last_changed_at, "version": c.current_version,
         "duplicate_of_id": c.duplicate_of_id,
+        "is_rolling": bool((c.record or {}).get("is_rolling")),
         "data_confidence": (c.score_detail or {}).get("data_confidence"),
         "recommendation": (c.score_detail or {}).get("recommendation"),
     }
@@ -293,14 +294,42 @@ def client_matches(key: str, db: DB, min_score: float = 0, include_not_eligible:
     if not include_not_eligible:
         stmt = stmt.where(ClientMatch.eligibility_verdict != "not_eligible")
     rows = db.execute(stmt.order_by(ClientMatch.score.desc()).limit(limit)).all()
+    sub_terms = load_segments().get("subcontracting_terms") or []
     items = []
     for m, call in rows:
         summ = call_summary(call)
+        summ["subcontracting"] = subcontracting_evidence(call.record or {}, sub_terms)
         summ.update({"score": m.score, "priority": m.priority, "eligibility": m.eligibility_verdict,
                      "recommendation": m.recommendation,
                      "checks": [ch for ch in (m.eligibility or {}).get("checks", []) if ch.get("result") != "pass"]})
         items.append(summ)
     return {"client": _client_out(c), "total": len(items), "items": items}
+
+
+@app.get("/segments", dependencies=deps)
+def list_segments(db: DB) -> dict:
+    """Tipos de cliente (config/client_segments.yaml) con cuántas ayudas vigentes encajan con cada uno."""
+    data = load_segments()
+    counts = dict(db.execute(select(ClientMatch.client_id, func.count()).where(ClientMatch.eligibility_verdict != "not_eligible")
+                             .group_by(ClientMatch.client_id)).all())
+    profiles = {c.key: c for c in db.execute(select(ClientProfile).where(ClientProfile.key.like("seg-%"))).scalars()}
+    segs = []
+    for seg in data.get("segments") or []:
+        c = profiles.get(seg["key"])
+        segs.append({**seg, "matches": counts.get(c.id, 0) if c else 0,
+                     "matched_at": c.matched_at if c else None, "synced": c is not None})
+    return {"artisca_services": data.get("artisca_services"), "segments": segs}
+
+
+@app.post("/segments/sync", dependencies=deps)
+def sync_segments_endpoint(db: DB) -> dict:
+    """Registra los tipos de cliente y recalcula su encaje con las ayudas vigentes."""
+    n = sync_segments(db)
+    out = {}
+    for c in db.execute(select(ClientProfile).where(ClientProfile.key.like("seg-%"),
+                                                    ClientProfile.active.is_(True))).scalars().all():
+        out[c.key] = match_client(db, c)
+    return {"segments": n, "matches": out}
 
 
 @app.post("/clients/{key}/rematch", dependencies=deps)

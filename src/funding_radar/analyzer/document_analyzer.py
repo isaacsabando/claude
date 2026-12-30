@@ -142,6 +142,11 @@ class DocumentAnalyzer:
     def _set(record: CallRecord, field_name: str, fact: Fact) -> None:
         """Sólo rellena desconocidos o mejora 'estimated' con 'verified'. Nunca degrada un dato."""
         current: Fact = getattr(record, field_name)
+        if field_name == "deadline" and fact.value is not None:
+            # Una línea permanente no tiene plazo; y un plazo anterior a la apertura es una fecha citada en las
+            # bases (p. ej. la de un reglamento), no el cierre de solicitudes.
+            if record.is_rolling or (record.open_date.known and fact.value < record.open_date.value):
+                return
         if current.status == FactStatus.UNKNOWN or (current.status == FactStatus.ESTIMATED
                                                      and fact.status == FactStatus.VERIFIED):
             setattr(record, field_name, fact)

@@ -1,0 +1,82 @@
+# Fichas curadas: líneas que no tienen convocatoria propia en la BDNS y cuya web oficial no admite acceso
+# automatizado (cdti.es bloquea a los robots). Sólo se recogen datos con procedencia indicada en `source_note`;
+# lo que no consta se deja vacío. Todas quedan como «pendiente de verificar» (lead_only) hasta comprobarlas en la
+# web oficial: al verificarlas, poner `verified: true` y corregir lo que haga falta.
+calls:
+  - id: cdti-mi-primer-proyecto-2027
+    title: "Mi Primer Proyecto CDTI (piloto 2027)"
+    url: "https://www.cdti.es/ayudas/mi-primer-cdti"
+    organism: "CDTI – Centro para el Desarrollo Tecnológico y la Innovación, E.P.E."
+    programme: "Proyectos de I+D CDTI – modalidad Mi Primer Proyecto"
+    country: ES
+    funding_type: loan              # préstamo con tramo no reembolsable
+    category: loan_programme
+    participation: individual
+    open_date: 2027-01-16
+    open_date_note: "«Segunda quincena de enero» de 2027: fecha aproximada"
+    deadline: 2027-06-30
+    deadline_text: "Hasta el 30/06/2027 o hasta las primeras 100 solicitudes"
+    individual_min_eur: 175000
+    individual_min_eur_note: "Presupuesto mínimo del proyecto (no importe de ayuda)"
+    per_project_max_eur: 350000
+    per_project_max_eur_note: "Presupuesto máximo del proyecto; la ayuda cubre hasta el 85 %"
+    funding_rate_pct: 85
+    beneficiary_types: ["PYME"]
+    keywords: [I+D, pyme, CDTI, préstamo, tramo no reembolsable]
+    summary: >-
+      Proyectos de I+D de 175.000 a 350.000 € con financiación de hasta el 85 % del presupuesto y un tramo no
+      reembolsable del 10 % al 33 % de la ayuda, según condiciones. Para pymes sin relación previa elegible con el
+      CDTI. El CDTI empezará a atender solicitudes en la segunda quincena de enero de 2027.
+    requirements:
+      - "Pyme individual sin relación previa elegible con el CDTI (sin ayudas del CDTI en los últimos años)"
+      - "Cumplir las condiciones sobre cuentas consolidadas"
+      - "Proyecto de I+D propio"
+      - "Préstamo parcialmente reembolsable: tramo no reembolsable del 10 % al 33 % de la ayuda"
+    source_note: >-
+      Datos del texto aportado por el usuario (resumen de la página oficial del CDTI y de su noticia
+      https://www.cdti.es/noticias/mi-primer-proyecto-cdti-financiacion-pymes-convocatoria). cdti.es bloquea el acceso
+      automático: verificar en la web oficial antes de solicitar.
+  - id: cdti-transferencia-cervera
+    title: "Transferencia Tecnológica Cervera (modalidad de Proyectos de I+D CDTI)"
+    url: "https://www.cdti.es/ayudas"
+    organism: "CDTI – Centro para el Desarrollo Tecnológico y la Innovación, E.P.E."
+    programme: "Proyectos de I+D CDTI – Transferencia Tecnológica Cervera"
+    country: ES
+    funding_type: loan
+    category: loan_programme
+    participation: individual
+    is_rolling: true
+    status_reported: open
+    deadline_text: "Línea permanente: dentro de la línea de Proyectos de I+D 2026 (BDNS 881647), abierta todo el año"
+    keywords: [I+D, transferencia tecnológica, centros tecnológicos, subcontratación, CDTI]
+    summary: >-
+      Modalidad de los Proyectos de I+D del CDTI para proyectos con subcontratación a centros tecnológicos; tramo no
+      reembolsable del 33 %.
+    requirements:
+      - "Subcontratar al menos el 10 % del presupuesto a centros tecnológicos o de investigación"
+      - "Préstamo parcialmente reembolsable: tramo no reembolsable del 33 %"
+    source_note: >-
+      Datos del documento «Ayudas estatales abiertas a 30/12/2026» aportado por el usuario. cdti.es bloquea el acceso
+      automático: verificar condiciones e importes en la web oficial.
+  - id: eurostars-call-12
+    title: "Eurostars – Call 12 (financiación nacional a través del CDTI)"
+    url: "https://www.eurekanetwork.org/programmes/eurostars/"
+    organism: "Red EUREKA / CDTI (organismo financiador en España)"
+    programme: "Eurostars"
+    country: EU
+    funding_type: grant
+    category: rdi_call
+    participation: consortium_required
+    deadline: 2027-03-04
+    deadline_text: "Fase internacional hasta el 04/03/2027 (según el documento aportado; verificar)"
+    individual_max_eur: 400000
+    individual_max_eur_note: "Hasta 400.000 € por pyme según la convocatoria anterior: puede cambiar"
+    keywords: [I+D, pyme, consorcio internacional, Eurostars, CDTI]
+    summary: >-
+      Proyectos internacionales de I+D liderados por pymes innovadoras, con al menos dos socios de países Eurostars.
+      En España financia el CDTI.
+    requirements:
+      - "Consorcio internacional con socios de al menos dos países participantes, liderado por una pyme intensiva en I+D"
+    source_note: >-
+      Datos del documento «Ayudas estatales abiertas a 30/12/2026» aportado por el usuario; plazo e importe sin
+      verificar en la web oficial de Eureka o del CDTI.

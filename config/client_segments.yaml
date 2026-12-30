@@ -1,0 +1,76 @@
+# Tipos de cliente de Artisca: empresas que pueden pedir ayudas para un proyecto tecnológico y subcontratar
+# a Artisca el desarrollo (aplicaciones, software a medida, automatización, IA, visión artificial,
+# ciberseguridad...). Son perfiles genéricos, no datos de clientes reales.
+# Cada segmento se evalúa como un «cliente tipo» contra todas las convocatorias vigentes.
+# `subcontracting_hint`: términos que indican que los servicios externos / la subcontratación son gasto
+# subvencionable (se buscan en los datos de la convocatoria para marcarla).
+subcontracting_terms: [subcontrat, servicios externos, colaboraciones externas, consultor, asistencia técnica,
+                       servicios tecnológicos, adquisición de software, desarrollo de software, proveedor tecnológico,
+                       servicios de digitalización, agente digitalizador, contratación de servicios]
+artisca_services: >-
+  Desarrollo de aplicaciones y software a medida, automatización e Industria 4.0, inteligencia artificial y visión
+  artificial, integración de sistemas y datos, ciberseguridad y consultoría tecnológica.
+segments:
+  - key: seg-industria-cantabria
+    name: "Industria manufacturera de Cantabria"
+    region_nuts2: ES13
+    region_name: Cantabria
+    sme_category: small
+    sector: industria manufacturera
+    keywords: [digitalización, industria 4.0, automatización, robótica, visión artificial, sensorización, gemelo digital,
+               mantenimiento predictivo, software, inteligencia artificial, ciberseguridad, innovación, I+D,
+               transformación digital, procesos productivos]
+    excluded: [agricultura, pesca, ganadería]
+    why: >-
+      Las ayudas de digitalización, Industria 4.0, innovación e I+D para industria suelen admitir como gasto los
+      servicios tecnológicos externos y la subcontratación del desarrollo: la empresa pide la ayuda y Artisca hace el
+      proyecto.
+  - key: seg-industria-asturias
+    name: "Industria manufacturera de Asturias"
+    region_nuts2: ES12
+    region_name: Principado de Asturias
+    sme_category: small
+    sector: industria manufacturera
+    keywords: [digitalización, industria 4.0, automatización, robótica, visión artificial, sensorización, gemelo digital,
+               mantenimiento predictivo, software, inteligencia artificial, ciberseguridad, innovación, I+D,
+               transformación digital, procesos productivos]
+    excluded: [agricultura, pesca, ganadería]
+    why: >-
+      Igual que en Cantabria: líneas del Principado (SEKUENS/IDEPA) y estatales para digitalizar o innovar en
+      procesos, donde el desarrollo puede subcontratarse a un proveedor tecnológico.
+  - key: seg-agroalimentaria-cantabria
+    name: "Agroalimentaria y transformación de Cantabria"
+    region_nuts2: ES13
+    region_name: Cantabria
+    sme_category: small
+    sector: industria agroalimentaria
+    keywords: [digitalización, automatización, trazabilidad, sensorización, IoT, control de calidad, visión artificial,
+               eficiencia energética, industria agroalimentaria, transformación, innovación, software]
+    excluded: []
+    why: >-
+      Ayudas a la transformación y comercialización agroalimentaria y a la digitalización: trazabilidad,
+      automatización de líneas y control de calidad con visión artificial son proyectos subcontratables.
+  - key: seg-comercio-servicios-cantabria
+    name: "Comercio, turismo y servicios de Cantabria"
+    region_nuts2: ES13
+    region_name: Cantabria
+    sme_category: micro
+    sector: comercio y servicios
+    keywords: [digitalización, comercio electrónico, tienda online, aplicación móvil, software de gestión, ciberseguridad,
+               inteligencia artificial, transformación digital, turismo, comercio, marketing digital]
+    excluded: []
+    why: >-
+      Bonos y ayudas de digitalización para comercio y turismo: la empresa contrata el desarrollo de su aplicación,
+      tienda online o sistema de gestión a un proveedor como Artisca.
+  - key: seg-comercio-servicios-asturias
+    name: "Comercio, turismo y servicios de Asturias"
+    region_nuts2: ES12
+    region_name: Principado de Asturias
+    sme_category: micro
+    sector: comercio y servicios
+    keywords: [digitalización, comercio electrónico, tienda online, aplicación móvil, software de gestión, ciberseguridad,
+               inteligencia artificial, transformación digital, turismo, comercio, marketing digital]
+    excluded: []
+    why: >-
+      Ayudas del Principado y de las Cámaras asturianas para digitalizar comercio y turismo, con servicios de
+      desarrollo contratados a terceros.

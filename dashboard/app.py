@@ -4,6 +4,7 @@ from __future__ import annotations
 import hmac
 import os
 from datetime import date, timedelta
+from pathlib import Path
 
 import httpx
 import pandas as pd
@@ -118,8 +119,78 @@ if organism:
 if use_dates and d_from:
     params["deadline_from"], params["deadline_to"] = d_from.isoformat(), d_to.isoformat()
 
-tab_opps, tab_clients, tab_sources, tab_runs, tab_cfg = st.tabs(
-    ["Oportunidades", "Clientes", "Fuentes", "Ejecuciones", "Configuración"])
+tab_open, tab_opps, tab_clients, tab_sources, tab_runs, tab_cfg = st.tabs(
+    ["Ayudas abiertas e informes", "Oportunidades", "Para tus clientes", "Fuentes", "Ejecuciones", "Configuración"])
+
+ELIG_LABEL = {"eligible": "✅ Elegible", "likely": "🟢 Probable", "uncertain": "🟡 A confirmar",
+              "not_eligible": "⛔ No elegible"}
+REPORTS_DIR = Path(__file__).resolve().parents[1] / "reports"
+GRANT_LABEL = {"grant": "Sí", "prize": "Sí (premio)", "loan": "No: préstamo", "guarantee": "No: garantía",
+               "equity": "No: inversión", "tax_incentive": "No: incentivo fiscal", "mixed": "Mixta",
+               "contract": "No: contrato", "in_kind": "No: en especie", "unknown": "No consta"}
+
+
+def plazo(i: dict) -> str:
+    if i.get("is_rolling"):
+        return "Abierta todo el año"
+    if i.get("deadline"):
+        return f"Hasta {date.fromisoformat(i['deadline'][:10]).strftime('%d/%m/%Y')}"
+    if i.get("status") == "forthcoming" and i.get("open_date"):
+        return f"Abre {date.fromisoformat(i['open_date'][:10]).strftime('%d/%m/%Y')}"
+    return "Ver bases"
+
+
+# --------------------------------------------------------------------------------------- abiertas + informes
+with tab_open:
+    st.markdown("### Ayudas abiertas ahora (lista en vivo)")
+    st.caption("Convocatorias que siguen admitiendo solicitudes o abren pronto, de todas las fuentes activas. "
+               "Las líneas permanentes del CDTI aparecen como «Abierta todo el año». Importe máximo = lo que puede "
+               "recibir una empresa, si consta; el presupuesto total es el de toda la convocatoria.")
+    c1, c2, c3 = st.columns([1, 1, 2])
+    only_cdti = c1.checkbox("Sólo CDTI", False)
+    with_ne = c2.checkbox("Incluir no elegibles", False, key="ne-open", help="p.ej. nominativas o para otras comunidades")
+    q_open = c3.text_input("Buscar en la lista", key="q_open")
+    p_open: dict = {"limit": 1000, "status": ["open", "forthcoming"], "include_unknown_amount": True}
+    if not with_ne:
+        p_open["eligibility"] = ["eligible", "likely", "uncertain"]
+    if q_open:
+        p_open["q"] = q_open
+    if only_cdti:
+        p_open["organism"] = "DESARROLLO TECNOL"
+    res_open = api("GET", "/opportunities", params=p_open) or {"items": []}
+    rows = res_open["items"]
+    if only_cdti:  # también las fichas curadas (organismo «CDTI – …»)
+        extra = (api("GET", "/opportunities", params={**p_open, "organism": "CDTI"}) or {"items": []})["items"]
+        seen_ids = {i["id"] for i in rows}
+        rows += [i for i in extra if i["id"] not in seen_ids]
+    if not rows:
+        st.info("No hay ayudas abiertas con estos filtros (¿se ha ejecutado ya el rastreo?).")
+    else:
+        odf = pd.DataFrame([{
+            "Punt.": i["score"], "Título": i["title"],
+            "¿Subvención?": GRANT_LABEL.get(i["funding_type"], i["funding_type"]),
+            "Importe máx. por empresa": eur(i["individual_max_eur"]) if i["individual_max_eur"] else "Ver bases",
+            "Plazo": plazo(i), "Presupuesto total": eur(i["total_budget_eur"]), "Organismo": i["organism"] or "—",
+            "Elegibilidad": ELIG_LABEL.get(i["eligibility"], i["eligibility"] or "—"),
+            "Dato": "Pendiente de verificar" if i["lead_only"] else "Fuente oficial",
+            "Enlace": i["official_url"] or i["source_url"],
+        } for i in sorted(rows, key=lambda x: -(x["score"] or 0))])
+        st.metric("Ayudas abiertas o de próxima apertura", len(odf))
+        st.dataframe(odf, hide_index=True, use_container_width=True, column_config={
+            "Punt.": st.column_config.ProgressColumn("Punt.", min_value=0, max_value=100, format="%.0f"),
+            "Enlace": st.column_config.LinkColumn("Enlace", display_text="abrir")})
+        st.download_button("Descargar CSV", odf.to_csv(index=False).encode("utf-8"),
+                           file_name=f"ayudas_abiertas_{date.today().isoformat()}.csv", mime="text/csv")
+    st.divider()
+    reports = sorted(REPORTS_DIR.glob("*.md"), reverse=True) if REPORTS_DIR.exists() else []
+    for rp in reports:
+        text = rp.read_text(encoding="utf-8")
+        title = text.splitlines()[0].lstrip("# ").strip() if text else rp.stem
+        with st.expander(f"📄 {title}", expanded=False):
+            body = text.split("\n", 1)[1] if text.startswith("# ") else text
+            st.markdown(body.replace("\n## ", "\n#### "))
+            st.download_button("Descargar (Markdown)", text.encode("utf-8"), file_name=rp.name, mime="text/markdown",
+                               key=f"dl-{rp.name}")
 
 # --------------------------------------------------------------------------------------- oportunidades
 with tab_opps:
@@ -263,20 +334,68 @@ REGIONS = {"ES11": "Galicia", "ES12": "Principado de Asturias", "ES13": "Cantabr
            "ES52": "Comunitat Valenciana", "ES53": "Illes Balears", "ES61": "Andalucía", "ES62": "Región de Murcia",
            "ES63": "Ceuta", "ES64": "Melilla", "ES70": "Canarias"}
 SIZE_LABEL = {"micro": "Micro (<10)", "small": "Pequeña (<50)", "medium": "Mediana (<250)", "large": "Grande"}
-ELIG_LABEL = {"eligible": "✅ Elegible", "likely": "🟢 Probable", "uncertain": "🟡 A confirmar",
-              "not_eligible": "⛔ No elegible"}
 
 
 def _split(text: str) -> list[str]:
     return [x.strip() for x in (text or "").replace("\n", ",").split(",") if x.strip()]
 
 
+def matches_table(key: str, show_ne: bool) -> None:
+    m = api("GET", f"/clients/{key}/matches", params={"include_not_eligible": show_ne}) or {"items": []}
+    if not m["items"]:
+        st.info("No hay ayudas vigentes con encaje.")
+        return
+    cdf = pd.DataFrame([{
+        "Punt.": i["score"], "Elegibilidad": ELIG_LABEL.get(i["eligibility"], i["eligibility"]),
+        "Título": i["title"], "Plazo": plazo(i),
+        "¿Subvención?": GRANT_LABEL.get(i["funding_type"], i["funding_type"]),
+        "Subcontratación": f"Consta («{i['subcontracting']}»)" if i.get("subcontracting") else "Revisar bases",
+        "Organismo": i["organism"] or "—",
+        "A revisar": " · ".join(f"{ch['requirement']}" + (f" ({ch['detail'][:80]})" if ch.get("detail") else "")
+                                 for ch in i["checks"] if ch.get("mandatory", True))[:300] or "—",
+        "Enlace": i["official_url"] or i["source_url"],
+    } for i in m["items"]])
+    st.dataframe(cdf, hide_index=True, use_container_width=True, column_config={
+        "Punt.": st.column_config.ProgressColumn("Punt.", min_value=0, max_value=100, format="%.0f"),
+        "Enlace": st.column_config.LinkColumn("Enlace oficial", display_text="abrir")})
+    st.download_button("Descargar CSV", cdf.to_csv(index=False).encode("utf-8"),
+                       file_name=f"ayudas_{key}_{date.today().isoformat()}.csv", mime="text/csv", key=f"csv-{key}")
+
+
 with tab_clients:
-    st.markdown("Ayudas **vigentes** a las que puede optar cada cliente, valoradas con su región, tamaño y temas "
-                "de interés. Los perfiles se guardan en la base de datos de Funding Radar, no en el repositorio.")
-    st.caption("Sólo se buscan ayudas de las fuentes activas (Estado, Cantabria, Asturias y UE). Para clientes de "
-               "otras comunidades, sus ayudas autonómicas no aparecerán hasta añadir esa fuente.")
-    clients = api("GET", "/clients") or []
+    st.markdown("Ayudas **vigentes** que pueden pedir tus clientes (empresas industriales, agroalimentarias, de "
+                "comercio o servicios) para un proyecto tecnológico que **subcontraten a Artisca**: una aplicación, "
+                "un desarrollo a medida, automatización, IA, visión artificial, ciberseguridad…")
+    segd = api("GET", "/segments") or {"segments": []}
+    if segd.get("artisca_services"):
+        st.caption(f"Servicios de Artisca que encajan: {segd['artisca_services']}")
+    segs = segd["segments"]
+    if not segs:
+        st.info("No hay tipos de cliente definidos (config/client_segments.yaml).")
+    else:
+        c1, c2, c3 = st.columns([3, 1, 1])
+        sk = c1.selectbox("Tipo de cliente", [x["key"] for x in segs],
+                          format_func=lambda k: next(f"{x['name']} ({x['matches']} ayudas)" for x in segs if x["key"] == k))
+        seg = next(x for x in segs if x["key"] == sk)
+        show_ne_seg = c2.checkbox("Incluir no elegibles", False, key="ne-seg")
+        auto = not seg["synced"] and not st.session_state.get("segments_synced")
+        if c3.button("Recalcular", key="sync-seg") or auto:
+            st.session_state["segments_synced"] = True
+            with st.spinner("Calculando encaje con las ayudas vigentes…"):
+                api("POST", "/segments/sync")
+            st.rerun()
+        st.markdown(f"**Por qué le interesa:** {seg.get('why', '').strip()}")
+        st.caption("Temas que se buscan: " + ", ".join(seg.get("keywords", [])))
+        matches_table(sk, show_ne_seg)
+        st.caption("«Subcontratación: consta» = la ficha de la convocatoria menciona subcontratación o servicios "
+                   "externos. Si pone «Revisar bases», compruebe en las bases si el gasto en proveedores externos es "
+                   "subvencionable. Orientativo: confirme siempre los requisitos antes de recomendar una ayuda.")
+
+    st.divider()
+    st.markdown("#### Clientes concretos (opcional)")
+    st.caption("Para evaluar una empresa concreta con su región y tamaño. Los perfiles se guardan en la base de datos "
+               "de Funding Radar, no en el repositorio.")
+    clients = [c for c in (api("GET", "/clients") or []) if not c["key"].startswith("seg-")]
     keys = [c["key"] for c in clients]
     label = {c["key"]: f"{c['name']} ({c['matches'] or 0} ayudas)" for c in clients}
     choice = st.selectbox("Cliente", ["__new__"] + keys, format_func=lambda k: "➕ Nuevo cliente" if k == "__new__" else label[k])
@@ -322,29 +441,12 @@ with tab_clients:
             st.rerun()
     if cur:
         c1, c2 = st.columns([3, 1])
-        show_ne = c2.checkbox("Incluir no elegibles", False)
-        if c2.button("Recalcular"):
+        show_ne = c2.checkbox("Incluir no elegibles", False, key="ne-client")
+        if c2.button("Recalcular", key="rematch-client"):
             api("POST", f"/clients/{choice}/rematch")
             st.rerun()
-        m = api("GET", f"/clients/{choice}/matches", params={"include_not_eligible": show_ne}) or {"items": []}
         c1.caption(f"Última evaluación: {(cur.get('matched_at') or '—')[:16]}")
-        if not m["items"]:
-            st.info("No hay ayudas vigentes con encaje para este cliente.")
-        else:
-            cdf = pd.DataFrame([{
-                "Punt.": i["score"], "Elegibilidad": ELIG_LABEL.get(i["eligibility"], i["eligibility"]),
-                "Título": i["title"], "Organismo": i["organism"] or "—", "Cierre": i["deadline"],
-                "Modalidad": FT_LABEL.get(i["funding_type"], i["funding_type"]),
-                "A revisar": " · ".join(f"{ch['requirement']}" + (f" ({ch['detail'][:80]})" if ch.get("detail") else "")
-                                         for ch in i["checks"] if ch.get("mandatory", True))[:300] or "—",
-                "Enlace": i["official_url"] or i["source_url"],
-            } for i in m["items"]])
-            st.dataframe(cdf, hide_index=True, use_container_width=True, column_config={
-                "Punt.": st.column_config.ProgressColumn("Punt.", min_value=0, max_value=100, format="%.0f"),
-                "Enlace": st.column_config.LinkColumn("Enlace oficial", display_text="abrir")})
-            st.download_button("Descargar CSV", cdf.to_csv(index=False).encode("utf-8"),
-                               file_name=f"ayudas_{choice}_{date.today().isoformat()}.csv", mime="text/csv")
-            st.caption("Orientativo: confirme siempre los requisitos en las bases oficiales antes de recomendar una ayuda.")
+        matches_table(choice, show_ne)
 
 # --------------------------------------------------------------------------------------- fuentes
 with tab_sources:

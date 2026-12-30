@@ -30,11 +30,15 @@ def check_eligibility(rec: CallRecord, company: dict, today: date | None = None)
     checks: list[EligibilityCheck] = []
 
     # 1. Concesión directa / nominativa: no es una oportunidad abierta
-    direct = any("concesión directa" in r.lower() or "concesion directa" in r.lower() for r in rec.requirements)
+    #    (excepto las líneas permanentes abiertas a cualquier empresa, p. ej. Proyectos de I+D o LIC del CDTI)
+    permanent = rec.is_rolling or any("abierta de forma permanente" in r.lower() for r in rec.requirements)
+    direct = not permanent and any(
+        "concesión directa" in r.lower() or "concesion directa" in r.lower() for r in rec.requirements)
     checks.append(EligibilityCheck(
         code="open_competition", requirement="Convocatoria abierta (no concesión directa a un beneficiario concreto)",
         result=CheckResult.FAIL if direct else CheckResult.PASS,
-        detail="La BDNS indica concesión directa" if direct else None,
+        detail="La BDNS indica concesión directa" if direct else (
+            "Línea permanente: admite solicitudes todo el año" if permanent else None),
     ))
 
     # 2. Tipo de beneficiario

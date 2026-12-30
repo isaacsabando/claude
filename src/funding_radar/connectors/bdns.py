@@ -11,6 +11,7 @@ Condiciones de reutilización: https://www.infosubvenciones.es/bdnstrans/GE/es/a
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Iterator
 from datetime import UTC, date, datetime, timedelta
 
@@ -45,6 +46,42 @@ def _norm(s: str) -> str:
     from funding_radar.analyzer.textutils import normalize
 
     return normalize(s).upper().strip()
+
+
+# Concesiones directas a un beneficiario concreto (nominativas): no son oportunidades abiertas.
+NOMINATIVE = re.compile(
+    r"nominativa|a favor de|aportacion (al|a la)\b|\b(a|al) (la )?(fundacion|asociacion|federacion|entidad|sociedad|consorcio|ayuntamiento|"
+    r"comunidad autonoma|universidad|camara|confederacion|instituto|centro|festival|empresa comun)\b|"
+    r"real decreto .* concesion directa|transferencia (nominativa|corriente|correspondiente)", re.I)
+
+
+def is_open_line(det: dict) -> bool:
+    """Línea de ayuda permanente con solicitud abierta (p. ej. Proyectos de I+D o LIC del CDTI).
+
+    En la BDNS figuran como «concesión directa - instrumental» porque no hay concurrencia competitiva, pero
+    admiten solicitudes de cualquier empresa mientras están abiertas. Se distinguen de las nominativas
+    (subvención a una entidad concreta) por el indicador `abierto` y por el título."""
+    from funding_radar.analyzer.textutils import normalize
+
+    tipo = normalize(det.get("tipoConvocatoria") or "")
+    return bool(det.get("abierto")) and "concesion directa" in tipo \
+        and not NOMINATIVE.search(normalize(det.get("descripcion") or ""))
+
+
+def _text_date(text: str | None) -> date | None:
+    """Fecha absoluta escrita en el plazo de texto («31 de diciembre de 2026», «01/04/2028»); None si es relativo."""
+    t = (text or "").strip()
+    return parse_date(t) if t[:1].isdigit() else None
+
+
+def edition_key(title: str) -> str:
+    """Título sin años ni fechas, para reconocer ediciones sucesivas de la misma línea."""
+    from funding_radar.analyzer.textutils import normalize
+
+    t = normalize(title)
+    t = re.sub(r"\b(19|20)\d{2}\b", " ", t)
+    t = re.sub(r"\b(industrial|tecnologico|innovacion|e p e|epe)\b", " ", t)  # cambios de nombre del CDTI
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", t).split())
 
 
 class BDNSConnector(Connector):
@@ -89,17 +126,26 @@ class BDNSConnector(Connector):
         since = until - timedelta(days=int(cfg.get("lookback_days", 21)))
         purposes = cfg.get("purpose_ids") or [None]
         seen: set[str] = set()
+        editions: list[str] = []
         for purpose in purposes:
             try:
                 items = list(self.search(since=since, until=until, purpose=purpose))
             except FetchError as e:
                 self.errors.append(f"búsqueda finalidad={purpose}: {e}")
                 continue
+            if cfg.get("latest_edition_only"):  # la BDNS deja abiertas ediciones antiguas ya sustituidas
+                items.sort(key=lambda x: x.get("fechaRecepcion") or "", reverse=True)
             for item in items:
                 num = str(item.get("numeroConvocatoria"))
                 if num in seen:
                     continue
                 seen.add(num)
+                if cfg.get("latest_edition_only"):
+                    from rapidfuzz import fuzz
+
+                    k = edition_key(item.get("descripcion") or "")
+                    if any(fuzz.token_sort_ratio(k, e) >= 92 for e in editions):
+                        continue
                 payload = {"search": item}
                 url = PUBLIC_PAGE.format(num=num)
                 if cfg.get("fetch_detail", True):
@@ -110,6 +156,11 @@ class BDNSConnector(Connector):
                         payload["detail_api_url"] = api_url
                     except FetchError as e:
                         self.errors.append(f"detalle {num}: {e}")
+                det = payload.get("detail") or {}
+                if cfg.get("only_open") and not self._still_open(det, until, cfg):
+                    continue
+                if cfg.get("latest_edition_only"):
+                    editions.append(edition_key(item.get("descripcion") or ""))
                 docs = [
                     {"id": d["id"], "name": d.get("nombreFic"), "description": d.get("descripcion"),
                      "url": self.document_url(d["id"]), "published": d.get("datPublicacion")}
@@ -118,6 +169,23 @@ class BDNSConnector(Connector):
                 yield RawCall(source_key=self.source.key, external_id=num, url=url,
                               title=item.get("descripcion") or "", payload=payload,
                               fetched_at=datetime.now(UTC), document_refs=docs)
+
+    @staticmethod
+    def _still_open(det: dict, today: date, cfg: dict) -> bool:
+        """¿Sigue admitiendo solicitudes? Fecha fin futura, o marcada abierta en la BDNS, o plazo en texto
+        reciente (p. ej. «un mes desde la publicación»: se conserva si se publicó hace poco)."""
+        if not det:
+            return False
+        published = parse_date(det.get("fechaRecepcion"))
+        fin = parse_date(det.get("fechaFinSolicitud")) or _text_date(det.get("textFin"))
+        if fin:
+            return fin >= today
+        if det.get("abierto"):
+            max_age = cfg.get("open_lines_max_age_days")
+            return not (max_age and published and (today - published).days > int(max_age))
+        if det.get("textFin") and published:
+            return (today - published).days <= int(cfg.get("text_deadline_keep_days", 100))
+        return False
 
     def normalize(self, raw: RawCall) -> CallRecord:
         det = raw.payload.get("detail") or {}
@@ -174,11 +242,15 @@ class BDNSConnector(Connector):
                                       note="Clasificación heurística por título y finalidad")
 
         od, dl = parse_date(det.get("fechaInicioSolicitud")), parse_date(det.get("fechaFinSolicitud"))
+        if not dl and _text_date(det.get("textFin")):  # p. ej. «31 de diciembre de 2026 a las 14:00»
+            dl = _text_date(det.get("textFin"))
+            rec.deadline = Fact.verified(dl, ev(f"textFin={det.get('textFin')}"))
+            rec.deadline_text = det.get("textFin").strip()
         if od:
             rec.open_date = Fact.verified(od, ev(f"fechaInicioSolicitud={det.get('fechaInicioSolicitud')}"))
-        if dl:
+        if dl and not rec.deadline.known:
             rec.deadline = Fact.verified(dl, ev(f"fechaFinSolicitud={det.get('fechaFinSolicitud')}"))
-        else:
+        elif not dl:
             rec.deadline_text = (det.get("textFin") or "").strip() or None
         rec.status_reported = "open" if det.get("abierto") else ("closed?" if det else None)
 
@@ -188,7 +260,11 @@ class BDNSConnector(Connector):
                                                  note="Dotación total de la convocatoria (no importe por beneficiario)")
 
         tipo = (det.get("tipoConvocatoria") or "").lower()
-        if "concesión directa" in tipo or "concesion directa" in tipo:
+        if is_open_line(det):
+            rec.is_rolling = True
+            rec.requirements.append("Línea de ayuda abierta de forma permanente: admite solicitudes durante todo el año "
+                                    f"(BDNS: abierta; tipo «{det.get('tipoConvocatoria')}»)")
+        elif "concesión directa" in tipo or "concesion directa" in tipo:
             rec.requirements.append(f"Tipo de convocatoria: {det.get('tipoConvocatoria')} (concesión directa)")
         if tipo:
             # Concurrencia competitiva en BDNS: complejidad media por defecto (estimada).

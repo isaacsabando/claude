@@ -85,6 +85,7 @@ def match_client(session: Session, client: ClientProfile, today: date | None = N
 
 
 def match_all_clients(session: Session, today: date | None = None) -> dict[str, int]:
+    sync_segments(session)
     base = load_config("company", session)
     scoring = load_config("scoring", session)
     out: dict[str, int] = {}
@@ -94,3 +95,50 @@ def match_all_clients(session: Session, today: date | None = None) -> dict[str, 
         session.commit()
         log.info("Cliente %s: %d convocatorias con encaje", c.key, out[c.key])
     return out
+
+
+# --------------------------------------------------------------------------- segmentos (tipos de cliente)
+SEGMENT_FIELDS = ("key", "name", "region_nuts2", "region_name", "province_nuts3", "additional_regions_nuts2",
+                  "employees", "sme_category", "is_startup", "sector", "keywords", "excluded")
+
+
+def load_segments() -> dict:
+    from funding_radar.config_loader import load_yaml
+
+    try:
+        return load_yaml("client_segments") or {}
+    except FileNotFoundError:
+        return {}
+
+
+def sync_segments(session: Session) -> int:
+    """Registra/actualiza los tipos de cliente de config/client_segments.yaml como perfiles (clave «seg-…»)."""
+    data = load_segments()
+    keys = set()
+    for seg in data.get("segments") or []:
+        body = ClientIn.model_validate({k: seg[k] for k in SEGMENT_FIELDS if k in seg})
+        keys.add(body.key)
+        c = session.execute(select(ClientProfile).where(ClientProfile.key == body.key)).scalar_one_or_none()
+        if c is None:
+            c = ClientProfile(key=body.key, name=body.name)
+            session.add(c)
+        c.name, c.active, c.notes = body.name, True, seg.get("why")
+        c.profile = body.model_dump(mode="json", exclude={"key", "name", "active", "notes"})
+    for c in session.execute(select(ClientProfile).where(ClientProfile.key.like("seg-%"))).scalars():
+        if c.key not in keys:
+            c.active = False
+    session.flush()
+    return len(keys)
+
+
+def subcontracting_evidence(record: dict, terms: list[str]) -> str | None:
+    """Primer término de subcontratación / servicios externos que aparece en los datos de la convocatoria."""
+    from funding_radar.analyzer.textutils import normalize
+
+    blob = normalize(" ".join([record.get("title") or "", record.get("summary") or "",
+                               " ".join(record.get("requirements") or []),
+                               str((record.get("justification_notes") or {}).get("value") or "")]))
+    for t in terms:
+        if normalize(t) in blob:
+            return t
+    return None
